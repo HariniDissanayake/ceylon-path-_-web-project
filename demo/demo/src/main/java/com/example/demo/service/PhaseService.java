@@ -57,9 +57,9 @@ public class PhaseService {
         }
         phaseRepo.deleteById(phaseId);
     }
-
-    public List<Phase> getPhasesByName(String name){
-        return phaseRepo.findByNameContainingIgnoreCase(name);
+    public List<Phase> getPhasesByArea(String area){
+        return phaseRepo.findByAreaContainingIgnoreCase(area);
     }
+
 
 }

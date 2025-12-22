@@ -31,10 +31,10 @@ public class AccommodationSelectController {
     public Optional<AccommodationSelect> getAccommodationSelectById(@PathVariable Long accommodationSelectId) {
         return accommodationSelectService.getAccommodationSelectById(accommodationSelectId);
     }
-    @PutMapping("/{accommodationSelectId}")
-    public AccommodationSelect updateAccommodationSelect(@PathVariable Long accommodationSelectId, @RequestBody AccommodationSelect accommodationSelect) {
-        return accommodationSelectService.updateAccommodationSelect(accommodationSelectId, accommodationSelect);
-    }
+    //@PutMapping("/{accommodationSelectId}")
+    //public AccommodationSelect updateAccommodationSelect(@PathVariable Long accommodationSelectId, @RequestBody AccommodationSelect accommodationSelect) {
+      //  return accommodationSelectService.updateAccommodationSelect(accommodationSelectId, accommodationSelect);
+   // }
     @DeleteMapping("/{accommodationSelectId}")
     public String deleteAccommodationSelect(@PathVariable Long accommodationSelectId) {
         accommodationSelectService.deleteAccommodationSelect(accommodationSelectId);

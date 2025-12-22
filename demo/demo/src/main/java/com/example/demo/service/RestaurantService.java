@@ -29,7 +29,7 @@ public class RestaurantService {
         Restaurant existing = getRestaurantById(restaurantId);
         existing.setRestaurantName(updatedRestaurant.getRestaurantName());
         existing.setRestaurantDescription(updatedRestaurant.getRestaurantDescription());
-        existing.setRestaurantPhoto(updatedRestaurant.getRestaurantPhoto());
+        existing.setRestaurantphoto(updatedRestaurant.getRestaurantphoto());
         existing.setRestaurantLink(updatedRestaurant.getRestaurantLink());
         existing.setRestaurantCost(updatedRestaurant.getRestaurantCost());
         return restaurantRepo.save(existing);

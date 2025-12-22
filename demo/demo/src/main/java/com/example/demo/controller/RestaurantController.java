@@ -41,8 +41,4 @@ public class RestaurantController {
         return "Restaurant deleted successfully with ID: " + restaurantId;
     }
 
-
-
-
-
 }

@@ -1,32 +1,68 @@
 package com.example.demo.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@Table(name = "accommodation")
 public class Accommodation {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "accommodationId") // Matches your DB column with data
     private Long accommodationId;
 
+    @Column(name = "accommodationName")
     private String accommodationName;
+
+    @Column(name = "accommodationDescription", length = 1000)
     private String accommodationDescription;
+
+    @Column(name = "accommodationPhoto")
     private String accommodationPhoto;
+
+    @Column(name = "accommodationlink")
     private String accommodationlink;
+
+    @Column(name = "accommodationCost")
     private String accommodationCost;
 
     @OneToMany(mappedBy = "accommodation", cascade = CascadeType.ALL)
-   private List<AccommodationSelect> accommodationSelects = new ArrayList<>();
+    private List<AccommodationSelect> accommodationSelects = new ArrayList<>();
 
+    // --- Constructors ---
+    public Accommodation() {}
 
+    public Accommodation(Long accommodationId, String accommodationName, String accommodationDescription,
+                         String accommodationPhoto, String accommodationlink, String accommodationCost) {
+        this.accommodationId = accommodationId;
+        this.accommodationName = accommodationName;
+        this.accommodationDescription = accommodationDescription;
+        this.accommodationPhoto = accommodationPhoto;
+        this.accommodationlink = accommodationlink;
+        this.accommodationCost = accommodationCost;
+    }
+
+    // --- Getters and Setters ---
+    public Long getAccommodationId() { return accommodationId; }
+    public void setAccommodationId(Long accommodationId) { this.accommodationId = accommodationId; }
+
+    public String getAccommodationName() { return accommodationName; }
+    public void setAccommodationName(String accommodationName) { this.accommodationName = accommodationName; }
+
+    public String getAccommodationDescription() { return accommodationDescription; }
+    public void setAccommodationDescription(String accommodationDescription) { this.accommodationDescription = accommodationDescription; }
+
+    public String getAccommodationPhoto() { return accommodationPhoto; }
+    public void setAccommodationPhoto(String accommodationPhoto) { this.accommodationPhoto = accommodationPhoto; }
+
+    public String getAccommodationlink() { return accommodationlink; }
+    public void setAccommodationlink(String accommodationlink) { this.accommodationlink = accommodationlink; }
+
+    public String getAccommodationCost() { return accommodationCost; }
+    public void setAccommodationCost(String accommodationCost) { this.accommodationCost = accommodationCost; }
+
+    public List<AccommodationSelect> getAccommodationSelects() { return accommodationSelects; }
+    public void setAccommodationSelects(List<AccommodationSelect> accommodationSelects) { this.accommodationSelects = accommodationSelects; }
 }

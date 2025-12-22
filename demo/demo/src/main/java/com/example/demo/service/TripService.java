@@ -18,11 +18,20 @@ public class TripService {
         this.userRepository = userRepository;
     }
     public Trip createTrip(Long userId, Trip trip) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+        // Find user by ID
+        User user = userRepository.findById(userId).orElse(null);
+
+        if (user == null) {
+            throw new IllegalArgumentException("User not found");
+        }
+
+        // Associate the user with the trip
         trip.setUser(user);
+
+        // Save and return the trip
         return tripRepository.save(trip);
     }
+
     public List<Trip> getAllTrips(){
         return tripRepository.findAll();
     }
@@ -53,9 +62,10 @@ public class TripService {
         tripRepository.deleteById(tripId);
     }
     public List<Trip> getTripsByName(String name){
-        return tripRepository.findByNameContainingIgnoreCase(name);
+        return tripRepository.findByTripNameContainingIgnoreCase(name);
     }
 
 
-    }
+
+}
 

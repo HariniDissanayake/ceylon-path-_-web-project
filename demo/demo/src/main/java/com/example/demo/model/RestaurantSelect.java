@@ -22,6 +22,64 @@ public class RestaurantSelect {
     private Double totalSpendTime;
     private Double cost;
 
+    // ----- Getters and Setters -----
+
+    public Long getRestaurantSelectId() {
+        return restaurantSelectId;
+    }
+
+    public void setRestaurantSelectId(Long restaurantSelectId) {
+        this.restaurantSelectId = restaurantSelectId;
+    }
+
+    public LocalDate getCameTime() {
+        return cameTime;
+    }
+
+    public void setCameTime(LocalDate cameTime) {
+        this.cameTime = cameTime;
+    }
+
+    public LocalDate getEndTime() {
+        return endTime;
+    }
+
+    public void setEndTime(LocalDate endTime) {
+        this.endTime = endTime;
+    }
+
+    public Double getTotalSpendTime() {
+        return totalSpendTime;
+    }
+
+    public void setTotalSpendTime(Double totalSpendTime) {
+        this.totalSpendTime = totalSpendTime;
+    }
+
+    public Double getCost() {
+        return cost;
+    }
+
+    public void setCost(Double cost) {
+        this.cost = cost;
+    }
+    public Phase getPhase() {
+        return phase;
+    }
+
+    public void setPhase(Phase phase) {
+        this.phase = phase;
+    }
+    public Restaurant getRestaurant() {
+        return restaurant;
+    }
+
+    public void setRestaurant(Restaurant restaurant) {
+        this.restaurant = restaurant;
+    }
+
+
+
     @ManyToOne
     @JoinColumn(name = "phaseId")
     private Phase phase;

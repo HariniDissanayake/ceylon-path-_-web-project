@@ -24,6 +24,40 @@ public class AccommodationSelect {
     private LocalDateTime accommodationEndTime;
     private Double totalAccommodationPrice;
 
+    // ----- Getters and Setters -----
+
+    public Long getAccommodationSelectId() {
+        return accommodationSelectId;
+    }
+
+    public void setAccommodationSelectId(Long accommodationSelectId) {
+        this.accommodationSelectId = accommodationSelectId;
+    }
+
+    public LocalDateTime getAccommodationStartTime() {
+        return accommodationStartTime;
+    }
+
+    public void setAccommodationStartTime(LocalDateTime accommodationStartTime) {
+        this.accommodationStartTime = accommodationStartTime;
+    }
+
+    public LocalDateTime getAccommodationEndTime() {
+        return accommodationEndTime;
+    }
+
+    public void setAccommodationEndTime(LocalDateTime accommodationEndTime) {
+        this.accommodationEndTime = accommodationEndTime;
+    }
+
+    public Double getTotalAccommodationPrice() {
+        return totalAccommodationPrice;
+    }
+
+    public void setTotalAccommodationPrice(Double totalAccommodationPrice) {
+        this.totalAccommodationPrice = totalAccommodationPrice;
+    }
+
     @ManyToOne
     @JoinColumn(name = "phaseId")
     private Phase phase;

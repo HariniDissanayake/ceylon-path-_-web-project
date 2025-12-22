@@ -1,0 +1,6 @@
+<!-- fragments/footer.html -->
+<div th:fragment="footer" xmlns:th="http://www.w3.org/1999/xhtml">
+    <footer class="footer">
+        &copy; <span th:text="${T(java.time.Year).now().value}">2025</span> MySite — Built with Spring Boot & Thymeleaf
+    </footer>
+</div>

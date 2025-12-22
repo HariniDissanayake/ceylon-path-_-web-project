@@ -15,7 +15,8 @@ public class UserService {
     }
     // Authentication
     public User register(User user){
-        User existingUser = userRepository.findByEmail(user.getEmail());
+        User existingUser;
+        existingUser = userRepository.findByEmail(user.getEmail());
         if(existingUser != null){
             throw new IllegalArgumentException("Email already exists");
         }

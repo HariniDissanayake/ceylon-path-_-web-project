@@ -36,11 +36,11 @@ public class PhaseController {
     public List<Phase> getPhasesByTrip(@PathVariable Long tripId) {
         return phaseService.getPhasesByTrip(tripId);
     }
-
     @GetMapping("/search")
-    public List<Phase> getPhasesByName(@RequestParam String name) {
-        return phaseService.getPhasesByName(name);
+    public List<Phase> getPhasesByArea(@RequestParam String area) {
+        return phaseService.getPhasesByArea(area);
     }
+
 
     @PutMapping("/{phaseId}")
     public Phase updatePhase(@PathVariable Long phaseId, @RequestBody Phase updatedPhase) {

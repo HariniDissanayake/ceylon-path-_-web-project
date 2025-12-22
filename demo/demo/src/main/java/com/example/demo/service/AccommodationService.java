@@ -27,8 +27,9 @@ public class AccommodationService {
         return accommodationRepo.findById(accommodationId).orElseThrow();
     }
     public Accommodation getAccommodationByName(String name) {
-        return accommodationRepo.findByName(name);
+        return accommodationRepo.findByAccommodationName(name);
     }
+
     public Accommodation updateAccommodation(Long accommodationId, Accommodation updatedAccommodation) {
         Accommodation existing = getAccommodationById(accommodationId);
         existing.setAccommodationName(updatedAccommodation.getAccommodationName());

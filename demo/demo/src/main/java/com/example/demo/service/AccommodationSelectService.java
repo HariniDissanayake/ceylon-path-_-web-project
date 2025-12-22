@@ -26,14 +26,14 @@ public class AccommodationSelectService {
         return accommodationSelectRepository.findById(id);
     }
 
-    public AccommodationSelect updateAccommodationSelect(Long id, AccommodationSelect updatedSelect) {
-        return accommodationSelectRepository.findById(id).map(existing -> {
-            existing.setAccommodationStartTime(updatedSelect.getAccommodationStartTime());
-            existing.setAccommodationEndTime(updatedSelect.getAccommodationEndTime());
-            existing.setTotalAccommodationPrice(updatedSelect.getTotalAccommodationPrice());
-            return accommodationSelectRepository.save(existing);
-        }).orElseThrow(() -> new RuntimeException("Accommodation selection not found"));
-    }
+    //public AccommodationSelect updateAccommodationSelect(Long id, AccommodationSelect updatedSelect) {
+        //return accommodationSelectRepository.findById(id).map(existing -> {
+          //  existing.setAccommodationStartTime(updatedSelect.getAccommodationStartTime());
+           // existing.setAccommodationEndTime(updatedSelect.getAccommodationEndTime());
+           // existing.setTotalAccommodationPrice(updatedSelect.getTotalAccommodationPrice());
+           // return accommodationSelectRepository.save(existing);
+       // }).orElseThrow(() -> new RuntimeException("Accommodation selection not found"));
+   // }
 
     public void deleteAccommodationSelect(Long id) {
        accommodationSelectRepository.deleteById(id);

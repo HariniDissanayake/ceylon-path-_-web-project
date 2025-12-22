@@ -1,41 +1,40 @@
 package com.example.demo.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
-@Table
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@Table(name = "phase")
 public class Phase {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "phase_id")
     private Long phaseId;
+
     private String area;
+
+    @Column(name = "start_date")
     private LocalDate startdate;
+
+    @Column(name = "end_date")
     private LocalDate enddate;
 
     @ManyToOne
-    @JoinColumn(name = "tripId")
+    @JoinColumn(name = "trip_id") // Matches your DB column
     private Trip trip;
 
-    @OneToMany(mappedBy = "phase", cascade = CascadeType.ALL)
-    private List<PlaceSelect> placeSelects = new ArrayList<>();
+    // Constructors
+    public Phase() {}
 
-    @OneToMany(mappedBy = "phase", cascade = CascadeType.ALL)
-    private List<AccommodationSelect> accommodationSelects = new ArrayList<>();
-
-   // @OneToMany(mappedBy = "phase", cascade = CascadeType.ALL)
-    //private List<TravelModeSelect> travelModeSelects = new ArrayList<>();
-
-    //@OneToMany(mappedBy = "phase", cascade = CascadeType.ALL)
-   // private List<RestaurantSelect> restaurantSelects = new ArrayList<>();
-
+    // Getters and Setters
+    public Long getPhaseId() { return phaseId; }
+    public void setPhaseId(Long phaseId) { this.phaseId = phaseId; }
+    public String getArea() { return area; }
+    public void setArea(String area) { this.area = area; }
+    public LocalDate getStartdate() { return startdate; }
+    public void setStartdate(LocalDate startdate) { this.startdate = startdate; }
+    public LocalDate getEnddate() { return enddate; }
+    public void setEnddate(LocalDate enddate) { this.enddate = enddate; }
+    public Trip getTrip() { return trip; }
+    public void setTrip(Trip trip) { this.trip = trip; }
 }

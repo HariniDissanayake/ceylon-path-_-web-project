@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Path | Interactive Travel Guide</title>
+    <style>
+        /* 1. General Page Styling */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8; /* Soft blue-grey background */
+            color: #333;
+        }
+
+        /* 2. Header / Navigation */
+        header {
+            background-color: #ffffff;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* 3. Main Container */
+        .main-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            min-height: calc(100vh - 150px);
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title-section h1 {
+            font-size: 2.5rem;
+            color: #006666; /* Sri Lankan teal */
+            margin-bottom: 10px;
+        }
+
+        /* 4. Map Container */
+        .map-box {
+            position: relative;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .responsive-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* 5. Tooltip Styling (Optional visual flair) */
+        area {
+            outline: none;
+        }
+
+        /* 6. Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #2c3e50;
+            color: white;
+            margin-top: 40px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .title-section h1 { font-size: 1.8rem; }
+            header { padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">CEYLON PATH</div>
+    <nav>
+        <strong>Interactive Map Guide</strong>
+    </nav>
+</header>
+
+<div class="main-wrapper">
+    <div class="title-section">
+        <h1>Explore Sri Lanka</h1>
+        <p>Click on any destination on the map below to view your personalized travel plan.</p>
+    </div>
+
+    <div class="map-box">
+        <img src="https://www.ceylonyaathra.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fmap.0be459e0.png&w=1920&q=75" usemap="#sl-map" class="responsive-img" alt="Sri Lanka Tourist Map">
+
+        <map name="sl-map">
+            <area shape="circle" coords="417,86,40" href="jaffna.html" alt="Jaffna" title="Explore Jaffna">
+            <area shape="circle" coords="465,487,45" href="kandy.html" alt="Kandy" title="Explore Kandy">
+            <area shape="circle" coords="391,731,40" href="galle.html" alt="Galle" title="Explore Galle">
+            <area shape="circle" coords="556,515,35" href="ella.html" alt="Ella" title="Explore Ella">
+            <area shape="circle" coords="535,353,40" href="polonnaruwa.html" alt="Polonnaruwa" title="Explore Polonnaruwa">
+            <area shape="circle" coords="275,348,40" href="puttalam.html" alt="Puttalam" title="Explore Puttalam">
+        </map>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Ceylon Path Tourist Guides. All Rights Reserved.
+</footer>
+
+</body>
+</html>

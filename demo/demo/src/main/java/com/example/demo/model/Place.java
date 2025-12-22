@@ -1,29 +1,58 @@
+
 package com.example.demo.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@Table(name = "place")
 public class Place {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "place_id") // Matches your DB exactly
     private Long placeId;
 
+    @Column(name = "placeName")
     private String placeName;
+
+    @Column(name = "placeDescription", columnDefinition = "TEXT")
     private String placeDescription;
-    private String photo;
-    private String link;
-    private Double cost;
+
+    @Column(name = "placePhoto", columnDefinition = "TEXT")
+    private String placePhoto;
+
+    @Column(name = "placeLink", columnDefinition = "TEXT")
+    private String placeLink;
+
+    @Column(name = "placeCost")
+    private Double placeCost;
 
     @OneToMany(mappedBy = "place", cascade = CascadeType.ALL)
     private List<PlaceSelect> placeSelects = new ArrayList<>();
+
+    public Place() {}
+
+    // --- Getters & Setters ---
+
+    public Long getPlaceId() { return placeId; }
+    public void setPlaceId(Long placeId) { this.placeId = placeId; }
+
+    public String getPlaceName() { return placeName; }
+    public void setPlaceName(String placeName) { this.placeName = placeName; }
+
+    public String getPlaceDescription() { return placeDescription; }
+    public void setPlaceDescription(String placeDescription) { this.placeDescription = placeDescription; }
+
+    public String getPlacePhoto() { return placePhoto; }
+    public void setPlacePhoto(String placePhoto) { this.placePhoto = placePhoto; }
+
+    public String getPlaceLink() { return placeLink; }
+    public void setPlaceLink(String placeLink) { this.placeLink = placeLink; }
+
+    public Double getPlaceCost() { return placeCost; }
+    public void setPlaceCost(Double placeCost) { this.placeCost = placeCost; }
+
+    public List<PlaceSelect> getPlaceSelects() { return placeSelects; }
+    public void setPlaceSelects(List<PlaceSelect> placeSelects) { this.placeSelects = placeSelects; }
 }
