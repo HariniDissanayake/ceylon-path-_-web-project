@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Path - Discover Batticaloa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-teal: #4e9a98;
+            --overlay-dark: rgba(0, 0, 0, 0.5);
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            height: 100%;
+            overflow-x: hidden;
+            background-color: #000;
+        }
+
+        .hero-section {
+            background: linear-gradient(var(--overlay-dark), rgba(0,0,0,0.85)),
+                /* Requested Batticaloa Background Image */
+            url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/f5/28/0e/photo2jpg.jpg?w=900&h=500&s=1');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 80px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            border-left: 3px solid var(--primary-teal);
+            padding-left: 20px;
+            font-family: "Metal Mania", cursive;
+        }
+
+        .nav-meta {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--primary-teal);
+            font-weight: 600;
+        }
+
+        .main-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 50px;
+            margin-top: 40px;
+            animation: fadeInLeft 1.2s ease;
+        }
+
+        .title-line {
+            width: 2px;
+            height: 380px;
+            background: linear-gradient(to bottom, white, transparent);
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .title-line::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -5px;
+            width: 12px;
+            height: 12px;
+            background: var(--primary-teal);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--primary-teal);
+        }
+
+        .text-area {
+            max-width: 850px;
+        }
+
+        .text-area h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            margin: 0;
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: -2px;
+            background: linear-gradient(to bottom, #fff, #999);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-area p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-top: 30px;
+            color: #ddd;
+            font-weight: 300;
+            text-align: justify;
+            border-left: 2px solid var(--primary-teal);
+            padding-left: 25px;
+        }
+
+        .cards-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: auto;
+            padding: 40px 0;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            position: relative;
+        }
+
+        .card {
+            width: 340px;
+            height: 420px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 35px;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 15%, transparent 70%);
+            transition: 0.5s;
+            z-index: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-25px);
+            border-color: var(--primary-teal);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+        }
+
+        .card:hover::before {
+            background: linear-gradient(to top, var(--primary-teal) 0%, transparent 90%);
+            opacity: 0.35;
+        }
+
+        .card h2 {
+            position: relative;
+            z-index: 2;
+            color: white;
+            font-size: 28px;
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            position: relative;
+            z-index: 2;
+            font-size: 13px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.4s;
+            color: #ccc;
+            margin-top: 10px;
+        }
+
+        .card:hover p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .acc-card { background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/584958242.jpg?k=1089d8d75ec651d5ce8a0219c29223b91fb9524dcca5f6c35163030791aa3474&o='); }
+        .dest-card { background-image: url('https://www.destinationsrilanka.travel/wp-content/uploads/2025/03/best-image.jpg'); }
+        .rest-card { background-image: url('https://i.pinimg.com/1200x/16/17/d4/1617d49504d3dc430c2b34ed70439c49.jpg'); }
+
+        footer {
+            background-color: #050505;
+            padding: 60px 80px 30px 80px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+        }
+
+        .footer-about p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 400px;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #555;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-teal);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+            color: #444;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: translateY(0); } }
+
+    </style>
+</head>
+<body>
+
+<div class="hero-section">
+    <header>
+        <div class="logo">CEYLON PATH</div>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap">
+
+        <div class="nav-meta">Eastern Province &bull; Sri Lanka</div>
+    </header>
+
+    <div class="main-content">
+        <div class="title-line"></div>
+        <div class="text-area">
+            <h1>Batticaloa</h1>
+            <p>
+                Known as the "Land of the Singing Fish," Batticaloa is a tranquil city defined by its serene lagoons and golden palm-fringed coastlines. Located on the eastern coast of Sri Lanka, it boasts a unique blend of colonial history, seen in the 17th-century Dutch Fort, and vibrant local culture. From the rhythmic sounds of the Kallady lagoon to the sun-drenched shores of Pasikudah nearby, Batticaloa offers a peaceful escape into the heart of the island’s eastern heritage.
+            </p>
+        </div>
+    </div>
+
+    <div class="cards-wrapper">
+        <a href="/batticaloa/accommodations" class="nav-link">
+            <div class="card acc-card">
+                <h2>Accommodations</h2>
+                <p>Stay in lagoon-side retreats and coastal lodges.</p>
+            </div>
+        </a>
+
+        <a href="/batticaloa/destinations" class="nav-link">
+            <div class="card dest-card">
+                <h2>Destinations</h2>
+                <p>Discover the Dutch Fort, Kallady Bridge, and Lighthouse.</p>
+            </div>
+        </a>
+
+        <a href="/batticaloa/restaurants" class="nav-link">
+            <div class="card rest-card">
+                <h2>Restaurants</h2>
+                <p>Savor the unique spicy flavors of the East Coast.</p>
+            </div>
+        </a>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-about">
+            <div class="logo" style="margin-bottom: 20px; font-size: 18px;">CEYLON PATH</div>
+            <p>Your guide to the cultural triangle and the hidden gems of the teardrop island. Exploring Sri Lanka's heritage one kingdom at a time.</p>
+        </div>
+        <div class="footer-links">
+            <h4>Destinations</h4>
+            <ul>
+                <li><a href="trincomalee.html">Coastal Trincomalee</a></li>
+                <li><a href="batticaloa.html">Serene Batticaloa</a></li>
+                <li><a href="kandy.html">Sacred Kandy</a></li>
+                <li><a href="galle.html">Historic Galle</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Navigation</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Travel Planning</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2025 CEYLON PATH. ALL RIGHTS RESERVED.
+    </div>
+</footer>
+
+</body>
+</html>
