@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ceylon Path | Discover Sri Lanka</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-teal: #4e9a98;
+      --overlay-dark: rgba(0, 0, 0, 0.5);
+      --bg-black: #050505;
+      --glass: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-black);
+      color: white;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Hero Section - Unified with Jaffna Style */
+    .hero {
+      height: 100vh;
+      width: 100%;
+      background: linear-gradient(var(--overlay-dark), rgba(0,0,0,0.8)),
+      url('https://www.ekhohotels.com/wp-content/uploads/2023/11/discover-srilanka-alt.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 80px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeInDown 1s ease;
+    }
+
+    /* Unified Logo Style */
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      border-left: 3px solid var(--primary-teal);
+      padding-left: 20px;
+      color: white;
+      text-decoration: none;
+      font-family: "Metal Mania", cursive;
+
+    }
+
+    .nav-meta {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--primary-teal);
+      font-weight: 600;
+    }
+
+    /* Main Content with Vertical Title Line */
+    .content {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 50px;
+      margin-top: 100px;
+      animation: fadeInLeft 1.2s ease;
+    }
+
+    .title-line {
+      width: 2px;
+      height: 320px;
+      background: linear-gradient(to bottom, white, transparent);
+      flex-shrink: 0;
+    }
+
+    .hero-text {
+      max-width: 850px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(60px, 10vw, 130px);
+      margin: 0;
+      font-weight: 700;
+      line-height: 0.85;
+      letter-spacing: -3px;
+      background: linear-gradient(to bottom, #fff, #aaa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text span.outline {
+      -webkit-text-stroke: 1.5px white;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      line-height: 1.8;
+      margin: 40px 0;
+      color: #ddd;
+      font-weight: 300;
+      max-width: 550px;
+    }
+
+    /* Button Grouping under Text */
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cta-main {
+      display: inline-block;
+      padding: 18px 45px;
+      background: white;
+      color: black;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 5px;
+      transition: 0.3s cubic-bezier(0.2, 1, 0.3, 1);
+      width: fit-content;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cta-main:hover {
+      background: var(--primary-teal);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .auth-sub-group {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn-sub {
+      padding: 12px 30px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: 0.3s;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: var(--glass);
+      color: white;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-sub:hover {
+      background: white;
+      color: black;
+    }
+
+    /* Unified Footer */
+    footer {
+      background-color: var(--bg-black);
+      padding: 80px 80px 40px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 50px;
+    }
+
+    .footer-about p {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 350px;
+      margin-top: 20px;
+    }
+
+    .footer-links h4 {
+      color: white;
+      margin-bottom: 25px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #555;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-teal);
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      color: #444;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: translateX(0); } }
+
+    @media (max-width: 768px) {
+      .hero { padding: 30px; }
+      .content { margin-top: 50px; }
+      .title-line { display: none; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero-text h1 { font-size: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <header>
+    <a href="#" class="logo">CEYLON PATH</a>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap">
+
+    <div class="nav-meta">Premium Travel &bull; Sri Lanka</div>
+  </header>
+
+  <div class="content">
+    <div class="title-line"></div>
+    <div class="hero-text">
+      <h1>EXPLORE<br><span class="outline">WITH</span> EASE</h1>
+      <p>
+        Embark on a curated journey through the teardrop island. From the mist-covered central highlands to the sapphire waters of the coast, we redefine your Sri Lankan experience with elegance and soul.
+      </p>
+
+      <div class="button-group">
+        <a href="#discover" class="cta-main">Start the Journey</a>
+
+        <div class="auth-sub-group">
+          <a href="#" class="btn-sub">Log In</a>
+          <a href="#" class="btn-sub">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-about">
+      <div class="logo" style="font-size: 18px;">CEYLON PATH</div>
+      <p>Your luxury guide to the teardrop island. Exploring the heritage, nature, and soul of Sri Lanka from the northern tip to the southern shores.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#">Jaffna Peninsula</a></li>
+        <li><a href="#">Kandy Highlands</a></li>
+        <li><a href="#">Southern Coast</a></li>
+        <li><a href="#">Cultural Triangle</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Travel Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Partnerships</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Travel Tips</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 CEYLON PATH. ALL RIGHTS RESERVED.
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sri Lanka Interactive Map</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap">
+
+</head>
+<body style="margin:0; background:#e9f1f6; overflow-x:hidden;">
+
+<!-- HEADER -->
+<div style="
+    width:100%;
+    padding:20px 40px;
+    background:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+">
+    <h2 style="
+        margin:0;
+        color:#004d4d;
+        font-family:'Metal Mania', cursive;
+        font-size:40px;
+        letter-spacing:2px;
+    ">
+        CEYLON PATH
+    </h2>
+
+    <strong style="font-size:22px; color:#333; white-space:nowrap;">
+        Interactive Tourist Map
+    </strong>
+</div>
+
+<!-- BODY FLEX -->
+<div style="
+    width:100%;
+    height:calc(100vh - 160px);
+    display:flex;
+    padding:30px 40px;
+    box-sizing:border-box;
+">
+
+    <!-- LEFT CONTENT -->
+    <div style="width:40%; display:flex; flex-direction:column; justify-content:center;">
+        <h1 style="font-size:34px; color:#006666;">Explore Sri Lanka</h1>
+        <p style="font-size:18px; line-height:28px; color:#444;">
+            Click on a highlighted district/attraction to view its details.
+        </p>
+        <p style="margin-top:15px; color:#666;">
+            This map contains 18 popular travel destinations.
+        </p>
+    </div>
+
+    <!-- RIGHT MAP -->
+    <div style="width:60%; display:flex; justify-content:center; align-items:center;">
+        <img src="/img/sri-lanka-map.png"
+             usemap="#slmap"
+             width="1120"
+             height="1600"
+             style="max-height:100%; object-fit:contain; border:none;">
+    </div>
+</div>
+
+<!-- IMAGE MAP -->
+<map name="slmap">
+    <!-- North -->
+    <area shape="circle" coords="580,120,35"   href="/Jaffna-sticker (1).png"       alt="Jaffna">
+    <area shape="circle" coords="630,190,30"   href="/Anu-sticker.png" alt="Anuradhapura">
+    <area shape="circle" coords="730,300,32"   href="/Trinco-sticker.png"  alt="Trincomalee">
+    <area shape="circle" coords="690,380,30"   href="/Polo-sticker.png"  alt="Polonnaruwa">
+
+    <!-- East -->
+    <area shape="circle" coords="760,470,32"   href="/Batticaloa-sticker.png"   alt="Batticaloa">
+
+    <!-- Centre -->
+    <area shape="circle" coords="640,540,34"   href="/Matale-sticker.png"      alt="Matale">
+    <area shape="circle" coords="580,610,36"   href="/Kandy-sticker.png"        alt="Kandy">
+    <area shape="circle" coords="550,680,34"   href="/Kegalle-sticker.png"      alt="Kegalle">
+    <area shape="circle" coords="505,740,34"   href="/colombo-sticker.png"      alt="Colombo">
+
+    <!-- Hill Country -->
+    <area shape="circle" coords="610,760,36"   href="/NEliya-sticker.png"  alt="Nuwara Eliya">
+    <area shape="circle" coords="690,830,34"   href="/monaragala-sticker.png"   alt="Monaragala">
+    <area shape="circle" coords="565,820,34"   href="/Ratnapura-sticker.png"   alt="Rathnapura">
+
+    <!-- South -->
+    <area shape="circle" coords="590,1000,40"  href="/Galle-sticker.png"        alt="Galle">
+    <area shape="circle" coords="650,1060,38"  href="/Matara-sticker.png"       alt="Matara">
+    <area shape="circle" coords="700,1120,38"  href="/Tangalle-stiker.png"     alt="Tangalle">
+    <area shape="circle" coords="750,1180,38"  href="/Yala-sticker.png"         alt="Yala">
+
+    <!-- SE -->
+    <area shape="circle" coords="710,940,38"   href="/Mul-sticker.png"  alt="Mulkirigala">
+</map>
+
+<!-- FOOTER -->
+<footer style="
+    width:100%;
+    padding:20px;
+    background:#002b36;
+    color:#fff;
+    text-align:center;
+    font-size:14px;
+">
+    &copy; <span th:text="${T(java.time.Year).now().value}">2025</span> CEYLON PATH — All Rights Reserved.
+</footer>
+
+</body>
+</html>

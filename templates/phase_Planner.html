@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Path | Phase Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root {
+            --primary-teal: #1e6460;
+            --accent-teal: #4e9a98;
+            --glass: rgba(255, 255, 255, 0.08);
+            --input-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Immersive Background */
+        .page-wrapper {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)),
+            url('https://www.ekhohotels.com/wp-content/uploads/2023/11/discover-srilanka-alt.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            padding: 40px 80px;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            border-left: 3px solid var(--accent-teal);
+            padding-left: 20px;
+            text-decoration: none;
+            color: white;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            padding: 20px 80px 80px;
+            flex: 1;
+        }
+
+        /* Map Styling */
+        .map-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #map {
+            height: 550px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+
+        .map-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-teal);
+            font-weight: 600;
+        }
+
+        /* Form Styling */
+        .form-panel {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .phase-card {
+            background: var(--glass);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 50px;
+            border-radius: 40px;
+            width: 100%;
+        }
+
+        .phase-card h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .phase-card p {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            color: var(--accent-teal);
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 14px;
+            border: none;
+            background: var(--input-bg);
+            color: #222;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .date-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary-teal);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-add:hover {
+            background: var(--accent-teal);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 80px 80px 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+        }
+
+        .footer-section h4 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .footer-section ul { list-style: none; }
+        .footer-section li { margin-bottom: 12px; }
+        .footer-section a { color: #777; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .footer-section a:hover { color: var(--accent-teal); }
+
+        .copy-row {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            font-size: 11px;
+            color: #444;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 1100px) {
+            .dashboard-container { grid-template-columns: 1fr; padding: 20px 40px; }
+            nav, footer { padding: 40px; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <nav>
+        <a href="/" class="logo">CEYLON PATH</a>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="map-box">
+            <span class="map-label">Tap to select your destination</span>
+            <div id="map"></div>
+        </div>
+
+        <div class="form-panel">
+            <div class="phase-card">
+                <h2>Add Journey Phase</h2>
+                <p>Pinpoint your next destination and set the timeline for this specific stop.</p>
+
+                <form action="/api/phases/add" method="POST">
+                    <div class="form-group">
+                        <label for="area">Destination Area</label>
+                        <input type="text" id="area" name="area" placeholder="Click map or enter area" required>
+                    </div>
+
+                    <div class="date-row">
+                        <div class="form-group">
+                            <label for="startdate">Start Date</label>
+                            <input type="date" id="startdate" name="startdate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="enddate">End Date</label>
+                            <input type="date" id="enddate" name="enddate" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-add">Add Phase to Trip</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <div class="logo" style="font-size: 18px; margin-bottom: 20px;">CEYLON PATH</div>
+                <p style="color: #666; font-size: 14px; line-height: 1.6;">
+                    Providing bespoke travel experiences across Sri Lanka's most iconic landscapes.
+                    Redefine your journey.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigate</h4>
+                <ul>
+                    <li><a href="#">Explore All</a></li>
+                    <li><a href="#">Hill Country</a></li>
+                    <li><a href="#">Southern Coast</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>The Brand</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">The Journal</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copy-row">
+            &copy; 2025 CEYLON PATH TRAVELS. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // Initialize map on Sri Lanka
+    var map = L.map('map').setView([7.8731, 80.7718], 7);
+
+    // Using Dark-themed tiles to match the UI
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; CARTO'
+    }).addTo(map);
+
+    var marker;
+
+    function onMapClick(e) {
+        if (marker) { map.removeLayer(marker); }
+        marker = L.marker(e.latlng).addTo(map);
+
+        // Simulating location name - in production use a reverse geocoding API
+        document.getElementById('area').value = "Selected Region (" + e.latlng.lat.toFixed(2) + ")";
+    }
+
+    map.on('click', onMapClick);
+</script>
+
+</body>
+</html>
