@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ceylon Path - Discover Matale</title>
+    <title>Ceylon Path - Discover Batticaloa</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -22,11 +22,10 @@
             background-color: #000;
         }
 
-        /* Hero Section with Parallax effect */
         .hero-section {
             background: linear-gradient(var(--overlay-dark), rgba(0,0,0,0.85)),
-                /* Updated background to a spice garden/mountain view typical of Matale */
-            url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/13/17/b9/sera-ella-falls.jpg?w=1200&h=700&s=1');
+                /* Requested Batticaloa Background Image */
+            url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/f5/28/0e/photo2jpg.jpg?w=900&h=500&s=1');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -194,7 +193,6 @@
             transform: translateY(0);
         }
 
-        /* Images kept as requested */
         .acc-card { background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/584958242.jpg?k=1089d8d75ec651d5ce8a0219c29223b91fb9524dcca5f6c35163030791aa3474&o='); }
         .dest-card { background-image: url('https://www.destinationsrilanka.travel/wp-content/uploads/2025/03/best-image.jpg'); }
         .rest-card { background-image: url('https://i.pinimg.com/1200x/16/17/d4/1617d49504d3dc430c2b34ed70439c49.jpg'); }
@@ -270,39 +268,28 @@
 <div class="hero-section">
     <header>
         <div class="logo">CEYLON PATH</div>
-        <div class="nav-meta">Central Province &bull; Sri Lanka</div>
+        <div class="nav-meta">Eastern Province &bull; Sri Lanka</div>
     </header>
 
     <div class="main-content">
         <div class="title-line"></div>
         <div class="text-area">
-            <h1>Matale</h1>
+            <h1>Batticaloa</h1>
             <p>
-                Matale is a city and the capital of Matale District in the Central Province of Sri Lanka. It is governed by the Matale Municipal Council. The historic city of Matale is located along the A9 highway. According to one legend, the vast plain surrounded by beautiful mountains was called "Maha Kalaya" and later became "Matale".
+                Known as the "Land of the Singing Fish," Batticaloa is a tranquil city defined by its serene lagoons and golden palm-fringed coastlines. Located on the eastern coast of Sri Lanka, it boasts a unique blend of colonial history, seen in the 17th-century Dutch Fort, and vibrant local culture. From the rhythmic sounds of the Kallady lagoon to the sun-drenched shores of Pasikudah nearby, Batticaloa offers a peaceful escape into the heart of the island’s eastern heritage.
             </p>
         </div>
     </div>
 
     <div class="cards-wrapper">
-        <a href="/matale/accommodations" class="nav-link">
-            <div class="card acc-card">
-                <h2>Accommodations</h2>
-                <p>Stay amidst the lush spice gardens and misty hills.</p>
-            </div>
+        <a th:href="@{/batticaloa/accommodations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card acc-card"><h2>Accommodations</h2><p>Relax by the serene lagoons and eastern coastline.</p></div>
         </a>
-
-        <a href="/matale/destinations" class="nav-link">
-            <div class="card dest-card">
-                <h2>Destinations</h2>
-                <p>Visit Aluvihara Rock Temple and Sembuwatta Lake.</p>
-            </div>
+        <a th:href="@{/batticaloa/destinations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card dest-card"><h2>Destinations</h2><p>Visit the Lighthouse and listen for the singing fish.</p></div>
         </a>
-
-        <a href="/matale/restaurants" class="nav-link">
-            <div class="card rest-card">
-                <h2>Restaurants</h2>
-                <p>Taste the aromatic flavors of Matale's spice heritage.</p>
-            </div>
+        <a th:href="@{/batticaloa/restaurants(phaseId=${phaseId})}" class="nav-link">
+            <div class="card rest-card"><h2>Restaurants</h2><p>Enjoy fresh seafood and eastern coastal spices.</p></div>
         </a>
     </div>
 </div>
@@ -316,10 +303,10 @@
         <div class="footer-links">
             <h4>Destinations</h4>
             <ul>
-                <li><a href="jaffna.html">Jaffna Peninsula</a></li>
-                <li><a href="anuradhapura.html">Ancient Anuradhapura</a></li>
-                <li><a href="polonnaruwa.html">Historic Polonnaruwa</a></li>
-                <li><a href="matale.html">Historic Matale</a></li>
+                <li><a href="trincomalee.html">Coastal Trincomalee</a></li>
+                <li><a href="batticaloa.html">Serene Batticaloa</a></li>
+                <li><a href="kandy.html">Sacred Kandy</a></li>
+                <li><a href="galle.html">Historic Galle</a></li>
             </ul>
         </div>
         <div class="footer-links">

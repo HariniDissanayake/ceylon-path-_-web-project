@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "app_user")
+@Table(name = "user")
 public class User {
 
     @Id
@@ -20,7 +20,7 @@ public class User {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private List<Trip> trips = new ArrayList<>();
 
-    // Constructors
+
     public User() {}
     public User(long userId, String username, String password, String email) {
         this.userId = userId;
@@ -29,7 +29,7 @@ public class User {
         this.email = email;
     }
 
-    // Getters and Setters
+
     public long getUserId() { return userId; }
     public void setUserId(long userId) { this.userId = userId; }
     public String getUsername() { return username; }

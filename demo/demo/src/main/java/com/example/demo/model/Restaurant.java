@@ -25,11 +25,11 @@ public class Restaurant {
     @Column(name = "restaurant_cost")
     private String restaurantCost;
 
-    // --- No-Args Constructor ---
+
     public Restaurant() {
     }
 
-    // --- All-Args Constructor ---
+
     public Restaurant(Long restaurantId, String restaurantName, String restaurantDescription,
                       String restaurantphoto, String restaurantLink, String restaurantCost) {
         this.restaurantId = restaurantId;
@@ -40,7 +40,7 @@ public class Restaurant {
         this.restaurantCost = restaurantCost;
     }
 
-    // --- Getters and Setters ---
+
 
     public Long getRestaurantId() {
         return restaurantId;

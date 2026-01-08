@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ceylon Path - Discover Batticaloa</title>
+    <title>Ceylon Path - Discover Kandy</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -22,10 +22,11 @@
             background-color: #000;
         }
 
+        /* Hero Section with Parallax effect */
         .hero-section {
             background: linear-gradient(var(--overlay-dark), rgba(0,0,0,0.85)),
-                /* Requested Batticaloa Background Image */
-            url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/f5/28/0e/photo2jpg.jpg?w=900&h=500&s=1');
+                /* Requested Kandy Background Image */
+            url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/1e/c7/e5/kandy-temple-of-the-totoh.jpg?w=1200&h=-1&s=1');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -95,7 +96,7 @@
 
         .text-area h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 80px;
+            font-size: 110px; /* Adjusted for shorter city name */
             margin: 0;
             font-weight: 700;
             line-height: 0.9;
@@ -193,6 +194,7 @@
             transform: translateY(0);
         }
 
+        /* Images kept as requested */
         .acc-card { background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/584958242.jpg?k=1089d8d75ec651d5ce8a0219c29223b91fb9524dcca5f6c35163030791aa3474&o='); }
         .dest-card { background-image: url('https://www.destinationsrilanka.travel/wp-content/uploads/2025/03/best-image.jpg'); }
         .rest-card { background-image: url('https://i.pinimg.com/1200x/16/17/d4/1617d49504d3dc430c2b34ed70439c49.jpg'); }
@@ -268,39 +270,28 @@
 <div class="hero-section">
     <header>
         <div class="logo">CEYLON PATH</div>
-        <div class="nav-meta">Eastern Province &bull; Sri Lanka</div>
+        <div class="nav-meta">Central Province &bull; Sri Lanka</div>
     </header>
 
     <div class="main-content">
         <div class="title-line"></div>
         <div class="text-area">
-            <h1>Batticaloa</h1>
+            <h1>Kandy</h1>
             <p>
-                Known as the "Land of the Singing Fish," Batticaloa is a tranquil city defined by its serene lagoons and golden palm-fringed coastlines. Located on the eastern coast of Sri Lanka, it boasts a unique blend of colonial history, seen in the 17th-century Dutch Fort, and vibrant local culture. From the rhythmic sounds of the Kallady lagoon to the sun-drenched shores of Pasikudah nearby, Batticaloa offers a peaceful escape into the heart of the island’s eastern heritage.
+                The last royal capital of Sri Lanka, Kandy is a city of spiritual sanctuary and timeless elegance. Nestled amidst rolling green hills and centered around a tranquil lake, it is the home of the Sacred Tooth Relic of Lord Buddha. From the rhythmic beats of traditional Kandyan dancers to the cool breeze of the Udawattakele Forest, Kandy offers a soul-stirring blend of history, culture, and natural beauty.
             </p>
         </div>
     </div>
 
     <div class="cards-wrapper">
-        <a href="/batticaloa/accommodations" class="nav-link">
-            <div class="card acc-card">
-                <h2>Accommodations</h2>
-                <p>Stay in lagoon-side retreats and coastal lodges.</p>
-            </div>
+        <a th:href="@{/kandy/accommodations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card acc-card"><h2>Accommodations</h2><p>Stay amidst the misty hills of the hill capital.</p></div>
         </a>
-
-        <a href="/batticaloa/destinations" class="nav-link">
-            <div class="card dest-card">
-                <h2>Destinations</h2>
-                <p>Discover the Dutch Fort, Kallady Bridge, and Lighthouse.</p>
-            </div>
+        <a th:href="@{/kandy/destinations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card dest-card"><h2>Destinations</h2><p>Explore the Temple of the Sacred Tooth Relic.</p></div>
         </a>
-
-        <a href="/batticaloa/restaurants" class="nav-link">
-            <div class="card rest-card">
-                <h2>Restaurants</h2>
-                <p>Savor the unique spicy flavors of the East Coast.</p>
-            </div>
+        <a th:href="@{/kandy/restaurants(phaseId=${phaseId})}" class="nav-link">
+            <div class="card rest-card"><h2>Restaurants</h2><p>Traditional Kandyan meals with a scenic view.</p></div>
         </a>
     </div>
 </div>
@@ -314,10 +305,10 @@
         <div class="footer-links">
             <h4>Destinations</h4>
             <ul>
-                <li><a href="trincomalee.html">Coastal Trincomalee</a></li>
-                <li><a href="batticaloa.html">Serene Batticaloa</a></li>
+                <li><a href="jaffna.html">Jaffna Peninsula</a></li>
+                <li><a href="anuradhapura.html">Ancient Anuradhapura</a></li>
+                <li><a href="polonnaruwa.html">Historic Polonnaruwa</a></li>
                 <li><a href="kandy.html">Sacred Kandy</a></li>
-                <li><a href="galle.html">Historic Galle</a></li>
             </ul>
         </div>
         <div class="footer-links">

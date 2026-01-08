@@ -23,7 +23,7 @@
             overflow-x: hidden;
         }
 
-        /* Immersive Background */
+
         .page-wrapper {
             position: relative;
             min-height: 100vh;
@@ -53,7 +53,7 @@
             color: white;
         }
 
-        /* Dashboard Layout */
+
         .dashboard-container {
             display: grid;
             grid-template-columns: 1.2fr 0.8fr;
@@ -62,7 +62,7 @@
             flex: 1;
         }
 
-        /* Map Styling */
+
         .map-box {
             display: flex;
             flex-direction: column;
@@ -85,7 +85,7 @@
             font-weight: 600;
         }
 
-        /* Form Styling */
+
         .form-panel {
             display: flex;
             align-items: flex-start;
@@ -165,7 +165,7 @@
             transform: translateY(-2px);
         }
 
-        /* Footer */
+
         footer {
             background: rgba(0, 0, 0, 0.9);
             padding: 80px 80px 40px;
@@ -290,10 +290,9 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-    // Initialize map on Sri Lanka
     var map = L.map('map').setView([7.8731, 80.7718], 7);
 
-    // Using Dark-themed tiles to match the UI
+
     L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
         attribution: '&copy; CARTO'
     }).addTo(map);
@@ -304,7 +303,7 @@
         if (marker) { map.removeLayer(marker); }
         marker = L.marker(e.latlng).addTo(map);
 
-        // Simulating location name - in production use a reverse geocoding API
+
         document.getElementById('area').value = "Selected Region (" + e.latlng.lat.toFixed(2) + ")";
     }
 

@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ceylon Path - Discover Kandy</title>
+    <title>Ceylon Path - Discover Kegalle</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-teal: #4e9a98;
-            --overlay-dark: rgba(0, 0, 0, 0.5);
-            --glass: rgba(255, 255, 255, 0.1);
+            --overlay-dark: rgba(0, 0, 0, 0.45);
+            --glass: rgba(255, 255, 255, 0.15);
         }
 
         body, html {
@@ -24,9 +24,9 @@
 
         /* Hero Section with Parallax effect */
         .hero-section {
-            background: linear-gradient(var(--overlay-dark), rgba(0,0,0,0.85)),
-                /* Requested Kandy Background Image */
-            url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/1e/c7/e5/kandy-temple-of-the-totoh.jpg?w=1200&h=-1&s=1');
+            background: linear-gradient(var(--overlay-dark), rgba(0,0,0,0.8)),
+                /* Requested Kegalle Background Image */
+            url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/0c/88/13/caption.jpg?w=1200&h=800&s=1');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -46,22 +46,51 @@
         }
 
         .logo {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 600;
-            letter-spacing: 5px;
+            letter-spacing: 4px;
             text-transform: uppercase;
             border-left: 3px solid var(--primary-teal);
-            padding-left: 20px;
+            padding-left: 15px;
         }
 
-        .nav-meta {
-            font-size: 12px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--primary-teal);
+        /* Modern Glassmorphism Search Bar */
+        .search-container {
+            display: flex;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 5px 5px 5px 20px;
+            transition: 0.3s;
+        }
+
+        .search-container:focus-within {
+            background: rgba(255, 255, 255, 0.25);
+            width: 300px;
+        }
+
+        .search-container input {
+            background: transparent;
+            border: none;
+            color: white;
+            outline: none;
+            width: 180px;
+            font-size: 14px;
+        }
+
+        .search-btn {
+            background: var(--primary-teal);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            cursor: pointer;
+            border-radius: 50px;
             font-weight: 600;
+            transition: 0.3s;
         }
 
+        /* Main Content */
         .main-content {
             display: flex;
             align-items: flex-start;
@@ -91,17 +120,17 @@
         }
 
         .text-area {
-            max-width: 850px;
+            max-width: 800px;
         }
 
         .text-area h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 110px; /* Adjusted for shorter city name */
+            font-size: 130px;
             margin: 0;
             font-weight: 700;
-            line-height: 0.9;
+            line-height: 0.8;
             letter-spacing: -2px;
-            background: linear-gradient(to bottom, #fff, #999);
+            background: linear-gradient(to bottom, #fff, #888);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -114,9 +143,10 @@
             font-weight: 300;
             text-align: justify;
             border-left: 2px solid var(--primary-teal);
-            padding-left: 25px;
+            padding-left: 20px;
         }
 
+        /* Cards Layout */
         .cards-wrapper {
             display: flex;
             justify-content: center;
@@ -132,47 +162,47 @@
         }
 
         .card {
-            width: 340px;
+            width: 320px;
             height: 420px;
-            border-radius: 12px;
+            border-radius: 15px;
             background-size: cover;
             background-position: center;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding: 35px;
+            padding: 30px;
             box-sizing: border-box;
             position: relative;
             overflow: hidden;
-            transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.5s ease;
+            border: 1px solid rgba(255,255,255,0.1);
         }
 
         .card::before {
             content: '';
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to top, rgba(0,0,0,0.9) 15%, transparent 70%);
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 10%, transparent 60%);
             transition: 0.5s;
             z-index: 1;
         }
 
         .card:hover {
-            transform: translateY(-25px);
+            transform: translateY(-20px);
             border-color: var(--primary-teal);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8);
         }
 
         .card:hover::before {
-            background: linear-gradient(to top, var(--primary-teal) 0%, transparent 90%);
-            opacity: 0.35;
+            background: linear-gradient(to top, var(--primary-teal) 0%, transparent 80%);
+            opacity: 0.4;
         }
 
         .card h2 {
             position: relative;
             z-index: 2;
             color: white;
-            font-size: 28px;
+            font-size: 26px;
             margin: 0;
             font-family: 'Playfair Display', serif;
             letter-spacing: 1px;
@@ -185,8 +215,7 @@
             opacity: 0;
             transform: translateY(20px);
             transition: 0.4s;
-            color: #ccc;
-            margin-top: 10px;
+            color: #eee;
         }
 
         .card:hover p {
@@ -194,11 +223,11 @@
             transform: translateY(0);
         }
 
-        /* Images kept as requested */
         .acc-card { background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/584958242.jpg?k=1089d8d75ec651d5ce8a0219c29223b91fb9524dcca5f6c35163030791aa3474&o='); }
-        .dest-card { background-image: url('https://www.destinationsrilanka.travel/wp-content/uploads/2025/03/best-image.jpg'); }
+        .dest-card { background-image: url('https://i.pinimg.com/1200x/64/00/7a/64007a829ba7d939634f19b1654a9387.jpg'); } /* Elephant Sanctuary image */
         .rest-card { background-image: url('https://i.pinimg.com/1200x/16/17/d4/1617d49504d3dc430c2b34ed70439c49.jpg'); }
 
+        /* Footer Styles */
         footer {
             background-color: #050505;
             padding: 60px 80px 30px 80px;
@@ -259,9 +288,9 @@
             text-transform: uppercase;
         }
 
-        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: translateX(0); } }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
 
     </style>
 </head>
@@ -270,39 +299,31 @@
 <div class="hero-section">
     <header>
         <div class="logo">CEYLON PATH</div>
-        <div class="nav-meta">Central Province &bull; Sri Lanka</div>
+        <div class="search-container">
+            <input type="text" placeholder="Explore Kegalle...">
+            <button class="search-btn">Explore</button>
+        </div>
     </header>
 
     <div class="main-content">
         <div class="title-line"></div>
         <div class="text-area">
-            <h1>Kandy</h1>
+            <h1>Kegalle</h1>
             <p>
-                The last royal capital of Sri Lanka, Kandy is a city of spiritual sanctuary and timeless elegance. Nestled amidst rolling green hills and centered around a tranquil lake, it is the home of the Sacred Tooth Relic of Lord Buddha. From the rhythmic beats of traditional Kandyan dancers to the cool breeze of the Udawattakele Forest, Kandy offers a soul-stirring blend of history, culture, and natural beauty.
+                The gateway to the hill country, Kegalle is a land of lush rubber plantations and emerald peaks. Famous for the Pinnawala Elephant Orphanage and the ancient Saradiel Village, this region blends rich agricultural heritage with breathtaking natural wonders. Journey through the fertile valleys of the Sabaragamuwa province, where history and wildlife converge.
             </p>
         </div>
     </div>
 
     <div class="cards-wrapper">
-        <a href="/kandy/accommodations" class="nav-link">
-            <div class="card acc-card">
-                <h2>Accommodations</h2>
-                <p>Stay in hillside retreats and heritage villas.</p>
-            </div>
+        <a th:href="@{/kegalle/accommodations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card acc-card"><h2>Accommodations</h2><p>Nature-bound stays near the elephant corridors.</p></div>
         </a>
-
-        <a href="/kandy/destinations" class="nav-link">
-            <div class="card dest-card">
-                <h2>Destinations</h2>
-                <p>Visit the Temple of the Tooth and Peradeniya Gardens.</p>
-            </div>
+        <a th:href="@{/kegalle/destinations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card dest-card"><h2>Destinations</h2><p>Visit Pinnawala Elephant Orphanage and Saradiel Village.</p></div>
         </a>
-
-        <a href="/kandy/restaurants" class="nav-link">
-            <div class="card rest-card">
-                <h2>Restaurants</h2>
-                <p>Experience the traditional flavors of the hill country.</p>
-            </div>
+        <a th:href="@{/kegalle/restaurants(phaseId=${phaseId})}" class="nav-link">
+            <div class="card rest-card"><h2>Restaurants</h2><p>Rustic dining experiences in the Sabaragamuwa hills.</p></div>
         </a>
     </div>
 </div>
@@ -311,23 +332,23 @@
     <div class="footer-grid">
         <div class="footer-about">
             <div class="logo" style="margin-bottom: 20px; font-size: 18px;">CEYLON PATH</div>
-            <p>Your guide to the cultural triangle and the hidden gems of the teardrop island. Exploring Sri Lanka's heritage one kingdom at a time.</p>
+            <p>Guiding you through the hidden valleys and sacred peaks of the island. From the city life of Colombo to the wild heart of Kegalle.</p>
         </div>
         <div class="footer-links">
             <h4>Destinations</h4>
             <ul>
-                <li><a href="jaffna.html">Jaffna Peninsula</a></li>
-                <li><a href="anuradhapura.html">Ancient Anuradhapura</a></li>
-                <li><a href="polonnaruwa.html">Historic Polonnaruwa</a></li>
+                <li><a href="kegalle.html">Scenic Kegalle</a></li>
                 <li><a href="kandy.html">Sacred Kandy</a></li>
+                <li><a href="ratnapura.html">City of Gems</a></li>
+                <li><a href="colombo.html">Modern Colombo</a></li>
             </ul>
         </div>
         <div class="footer-links">
             <h4>Navigation</h4>
             <ul>
                 <li><a href="index.html">Home</a></li>
+                <li><a href="#">About Us</a></li>
                 <li><a href="#">Travel Planning</a></li>
-                <li><a href="#">Privacy Policy</a></li>
             </ul>
         </div>
     </div>

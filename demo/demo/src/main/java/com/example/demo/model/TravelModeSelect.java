@@ -21,7 +21,7 @@ public class TravelModeSelect {
     private Double totalSpendTime;
     private Double cost;
 
-    // ----- Getters and Setters -----
+
 
     public Long getTravelModeSelectId() {
         return travelModeSelectId;

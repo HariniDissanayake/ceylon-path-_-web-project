@@ -15,28 +15,28 @@ public class PlaceService {
         this.placeRepo = placeRepo;
     }
 
-    // CREATE (manual ID)
+
     public Place createPlace(Place place) {
         return placeRepo.save(place);
     }
 
-    // READ ALL
+
     public List<Place> getAllPlaces() {
         return placeRepo.findAll();
     }
 
-    // READ BY ID
+
     public Place getPlaceById(Long placeId) {
         return placeRepo.findById(placeId)
                 .orElseThrow(() -> new RuntimeException("Place not found"));
     }
 
-    // READ BY NAME
+
     public Place getPlaceByName(String placeName) {
         return placeRepo.findByPlaceName(placeName);
     }
 
-    // UPDATE
+
     public Place updatePlace(Long placeId, Place updatedPlace) {
         Place existingPlace = getPlaceById(placeId);
 
@@ -49,7 +49,7 @@ public class PlaceService {
         return placeRepo.save(existingPlace);
     }
 
-    // DELETE
+
     public void deletePlace(Long placeId) {
         placeRepo.deleteById(placeId);
     }

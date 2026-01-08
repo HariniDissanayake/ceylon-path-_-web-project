@@ -1,29 +1,38 @@
 package com.example.demo.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.time.LocalDate;
 
 @Entity
-@Table
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@Table(name = "placeselect")
 public class PlaceSelect {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long placeSelectId;
-    private String placeSelectName;
-    private String placeSelectDescription;
+
     private LocalDate startDate;
     private LocalDate endDate;
-    private Double cost;
+
+    @ManyToOne
+    @JoinColumn(name = "phaseId")
+    private Phase phase;
+
+    @ManyToOne
+    @JoinColumn(name = "placeId")
+    private Place place;
 
 
-    // ----- Getters and Setters -----
+    public PlaceSelect() {
+    }
+
+    public PlaceSelect(LocalDate startDate, LocalDate endDate, Phase phase, Place place) {
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.phase = phase;
+        this.place = place;
+    }
+
 
     public Long getPlaceSelectId() {
         return placeSelectId;
@@ -31,22 +40,6 @@ public class PlaceSelect {
 
     public void setPlaceSelectId(Long placeSelectId) {
         this.placeSelectId = placeSelectId;
-    }
-
-    public String getPlaceSelectName() {
-        return placeSelectName;
-    }
-
-    public void setPlaceSelectName(String placeSelectName) {
-        this.placeSelectName = placeSelectName;
-    }
-
-    public String getPlaceSelectDescription() {
-        return placeSelectDescription;
-    }
-
-    public void setPlaceSelectDescription(String placeSelectDescription) {
-        this.placeSelectDescription = placeSelectDescription;
     }
 
     public LocalDate getStartDate() {
@@ -65,21 +58,20 @@ public class PlaceSelect {
         this.endDate = endDate;
     }
 
-    public Double getCost() {
-        return cost;
+    // These two methods fix the "cannot find symbol" error in your Controller
+    public Phase getPhase() {
+        return phase;
     }
 
-    public void setCost(Double cost) {
-        this.cost = cost;
+    public void setPhase(Phase phase) {
+        this.phase = phase;
     }
 
+    public Place getPlace() {
+        return place;
+    }
 
-    @ManyToOne
-    @JoinColumn(name = "phaseId")
-    private Phase phase;
-
-    @ManyToOne
-    @JoinColumn(name = "placeId")
-    private Place place;
-
+    public void setPlace(Place place) {
+        this.place = place;
+    }
 }

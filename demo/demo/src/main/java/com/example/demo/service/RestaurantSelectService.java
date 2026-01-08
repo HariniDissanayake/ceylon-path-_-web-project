@@ -28,8 +28,6 @@ public class RestaurantSelectService {
                 .map(existing -> {
                     existing.setCameTime(updated.getCameTime());
                     existing.setEndTime(updated.getEndTime());
-                    existing.setTotalSpendTime(updated.getTotalSpendTime());
-                    existing.setCost(updated.getCost());
                     existing.setPhase(updated.getPhase());
                     existing.setRestaurant(updated.getRestaurant());
                     return restaurantSelectRepository.save(existing);

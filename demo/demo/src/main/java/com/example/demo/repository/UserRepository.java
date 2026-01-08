@@ -9,10 +9,11 @@ import java.util.List;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
-    // Find a user by email
+
     User findByEmail(String email);
 
-    // Search users by username (case-insensitive)
+
+
     List<User> findByUsernameContainingIgnoreCase(String username);
 }
 

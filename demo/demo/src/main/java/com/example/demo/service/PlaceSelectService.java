@@ -25,17 +25,12 @@ public class PlaceSelectService {
         return placeSelectRepo.findById(placeSelectId).orElseThrow();
     }
 
-    public PlaceSelect getPlaceSelectByName(String placeSelectName) {
-        return placeSelectRepo.findByPlaceSelectName(placeSelectName);
-    }
 
     public PlaceSelect updatePlaceSelect(Long placeSelectId, PlaceSelect updatedPlaceSelect) {
         PlaceSelect existing = getPlaceSelectById(placeSelectId);
-        existing.setPlaceSelectName(updatedPlaceSelect.getPlaceSelectName());
-        existing.setPlaceSelectDescription(updatedPlaceSelect.getPlaceSelectDescription());
         existing.setStartDate(updatedPlaceSelect.getStartDate());
         existing.setEndDate(updatedPlaceSelect.getEndDate());
-        existing.setCost(updatedPlaceSelect.getCost());
+
         return placeSelectRepo.save(existing);
     }
 

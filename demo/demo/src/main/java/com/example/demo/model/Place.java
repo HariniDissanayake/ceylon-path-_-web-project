@@ -1,4 +1,3 @@
-
 package com.example.demo.model;
 
 import jakarta.persistence.*;
@@ -10,7 +9,8 @@ import java.util.List;
 public class Place {
 
     @Id
-    @Column(name = "place_id") // Matches your DB exactly
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "place_id")
     private Long placeId;
 
     @Column(name = "placeName")
@@ -28,12 +28,12 @@ public class Place {
     @Column(name = "placeCost")
     private Double placeCost;
 
-    @OneToMany(mappedBy = "place", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "place", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PlaceSelect> placeSelects = new ArrayList<>();
+
 
     public Place() {}
 
-    // --- Getters & Setters ---
 
     public Long getPlaceId() { return placeId; }
     public void setPlaceId(Long placeId) { this.placeId = placeId; }
@@ -55,4 +55,15 @@ public class Place {
 
     public List<PlaceSelect> getPlaceSelects() { return placeSelects; }
     public void setPlaceSelects(List<PlaceSelect> placeSelects) { this.placeSelects = placeSelects; }
+
+
+    public void addPlaceSelect(PlaceSelect select) {
+        placeSelects.add(select);
+        select.setPlace(this);
+    }
+
+    public void removePlaceSelect(PlaceSelect select) {
+        placeSelects.remove(select);
+        select.setPlace(null);
+    }
 }

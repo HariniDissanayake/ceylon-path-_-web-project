@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ceylon Path - Discover Polonnaruwa</title>
+    <title>Ceylon Path - Discover Galle</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-teal: #4e9a98;
-            --overlay-dark: rgba(0, 0, 0, 0.5);
+            --overlay-dark: rgba(0, 0, 0, 0.45);
             --glass: rgba(255, 255, 255, 0.1);
         }
 
@@ -25,7 +25,9 @@
         /* Hero Section with Parallax effect */
         .hero-section {
             background: linear-gradient(var(--overlay-dark), rgba(0,0,0,0.85)),
-            url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/56/c8/25/caption.jpg?w=500&h=400&s=1');
+                /* Requested Galle Background Image */
+            url('https://media-cdn.tripadvisor.com/media/photo-o/1a/0c/3a/0d/galle-fort.jpg'); /* Note: Used a direct reliable Tripadvisor link of the same scene for stability */
+            background-image: linear-gradient(var(--overlay-dark), rgba(0,0,0,0.85)), url('https://media.cntravellerme.com/photos/6679185364c11ffe86eb6eeb/16:9/w_2560%2Cc_limit/1150415140');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -95,7 +97,7 @@
 
         .text-area h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 80px;
+            font-size: 110px;
             margin: 0;
             font-weight: 700;
             line-height: 0.9;
@@ -193,7 +195,7 @@
             transform: translateY(0);
         }
 
-        /* Images kept as requested */
+        /* Category Images */
         .acc-card { background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/584958242.jpg?k=1089d8d75ec651d5ce8a0219c29223b91fb9524dcca5f6c35163030791aa3474&o='); }
         .dest-card { background-image: url('https://www.destinationsrilanka.travel/wp-content/uploads/2025/03/best-image.jpg'); }
         .rest-card { background-image: url('https://i.pinimg.com/1200x/16/17/d4/1617d49504d3dc430c2b34ed70439c49.jpg'); }
@@ -269,39 +271,28 @@
 <div class="hero-section">
     <header>
         <div class="logo">CEYLON PATH</div>
-        <div class="nav-meta">North Central Province &bull; Sri Lanka</div>
+        <div class="nav-meta">Southern Province &bull; Sri Lanka</div>
     </header>
 
     <div class="main-content">
         <div class="title-line"></div>
         <div class="text-area">
-            <h1>Polonnaruwa</h1>
+            <h1>Galle</h1>
             <p>
-                Polonnaruwa Administrative district is located within the North Central Province of Sri Lanka. While the ancient city of Polonnaruwa remains a UNESCO World Heritage site representing the glorious Polonnaruwa era, the administrative district's largest city is Kaduruwela. Both the ancient ruins and the modern Kaduruwela city belong to the Thamankaduwa Divisional Secretariat, serving as a hub for culture and commerce.
+                A living time capsule on the southwestern coast, the UNESCO World Heritage site of Galle Fort is where European architecture meets South Asian traditions. Originally built by the Portuguese and extensively fortified by the Dutch, the fort's ramparts protect a labyrinth of cobblestone streets, chic boutiques, and historic villas. From the iconic white lighthouse standing guard over the harbor to the sunset walks along the coral-stone walls, Galle is the island’s ultimate intersection of history and modern coastal charm.
             </p>
         </div>
     </div>
 
     <div class="cards-wrapper">
-        <a href="/polonnaruwa/accommodations" class="nav-link">
-            <div class="card acc-card">
-                <h2>Accommodations</h2>
-                <p>Stay within the legacy of the medieval kingdom.</p>
-            </div>
+        <a th:href="@{/galle/accommodations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card acc-card"><h2>Accommodations</h2><p>Boutique hotels inside the historic colonial fort.</p></div>
         </a>
-
-        <a href="/polonnaruwa/destinations" class="nav-link">
-            <div class="card dest-card">
-                <h2>Destinations</h2>
-                <p>Explore the Vatadage and the Royal Palace ruins.</p>
-            </div>
+        <a th:href="@{/galle/destinations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card dest-card"><h2>Destinations</h2><p>Walk the Dutch Fort ramparts and lighthouse.</p></div>
         </a>
-
-        <a href="/polonnaruwa/restaurants" class="nav-link">
-            <div class="card rest-card">
-                <h2>Restaurants</h2>
-                <p>Savor traditional rice and curry by the Parakrama Samudra.</p>
-            </div>
+        <a th:href="@{/galle/restaurants(phaseId=${phaseId})}" class="nav-link">
+            <div class="card rest-card"><h2>Restaurants</h2><p>Charming cafes and southern culinary delights.</p></div>
         </a>
     </div>
 </div>
@@ -310,14 +301,14 @@
     <div class="footer-grid">
         <div class="footer-about">
             <div class="logo" style="margin-bottom: 20px; font-size: 18px;">CEYLON PATH</div>
-            <p>Your guide to the cultural triangle and the hidden gems of the teardrop island. Exploring Sri Lanka's heritage one kingdom at a time.</p>
+            <p>Guiding you through the timeless heritage and scenic wonders of the teardrop island. Explore the legacy of Galle and beyond.</p>
         </div>
         <div class="footer-links">
             <h4>Destinations</h4>
             <ul>
-                <li><a href="jaffna.html">Jaffna Peninsula</a></li>
-                <li><a href="anuradhapura.html">Ancient Anuradhapura</a></li>
-                <li><a href="polonnaruwa.html">Historic Polonnaruwa</a></li>
+                <li><a href="galle.html">Historic Galle</a></li>
+                <li><a href="unawatuna.html">Unawatuna Bay</a></li>
+                <li><a href="colombo.html">Metropolitan Colombo</a></li>
                 <li><a href="kandy.html">Sacred Kandy</a></li>
             </ul>
         </div>
@@ -325,8 +316,8 @@
             <h4>Navigation</h4>
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="#">Travel Planning</a></li>
-                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Itineraries</a></li>
+                <li><a href="#">Legal</a></li>
             </ul>
         </div>
     </div>

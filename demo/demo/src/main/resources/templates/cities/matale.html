@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ceylon Path - Discover Monaragala</title>
+    <title>Ceylon Path - Discover Matale</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -22,10 +22,11 @@
             background-color: #000;
         }
 
+        /* Hero Section with Parallax effect */
         .hero-section {
             background: linear-gradient(var(--overlay-dark), rgba(0,0,0,0.85)),
-                /* Requested Monaragala Background Image */
-            url('https://lakpura.com/cdn/shop/files/LK951M0000-00-E.jpg?v=1734885212&width=3840');
+                /* Updated background to a spice garden/mountain view typical of Matale */
+            url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/13/17/b9/sera-ella-falls.jpg?w=1200&h=700&s=1');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -193,6 +194,7 @@
             transform: translateY(0);
         }
 
+        /* Images kept as requested */
         .acc-card { background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/584958242.jpg?k=1089d8d75ec651d5ce8a0219c29223b91fb9524dcca5f6c35163030791aa3474&o='); }
         .dest-card { background-image: url('https://www.destinationsrilanka.travel/wp-content/uploads/2025/03/best-image.jpg'); }
         .rest-card { background-image: url('https://i.pinimg.com/1200x/16/17/d4/1617d49504d3dc430c2b34ed70439c49.jpg'); }
@@ -268,39 +270,28 @@
 <div class="hero-section">
     <header>
         <div class="logo">CEYLON PATH</div>
-        <div class="nav-meta">Uva Province &bull; Sri Lanka</div>
+        <div class="nav-meta">Central Province &bull; Sri Lanka</div>
     </header>
 
     <div class="main-content">
         <div class="title-line"></div>
         <div class="text-area">
-            <h1>Monaragala</h1>
+            <h1>Matale</h1>
             <p>
-                The heart of the Uva Province, Monaragala is a district of rugged mountains, ancient rubber plantations, and untamed wilderness. Named after the "Peacock Rock," this region serves as a gateway to the southern plains and the mystical ruins of the Maligawila Buddha. From the towering heights of the Maragala mountain range to the spiritual tranquility of Kataragama on its border, Monaragala offers a raw, authentic journey into the agricultural and historical soul of Sri Lanka.
+                Matale is a city and the capital of Matale District in the Central Province of Sri Lanka. It is governed by the Matale Municipal Council. The historic city of Matale is located along the A9 highway. According to one legend, the vast plain surrounded by beautiful mountains was called "Maha Kalaya" and later became "Matale".
             </p>
         </div>
     </div>
 
     <div class="cards-wrapper">
-        <a href="/monaragala/accommodations" class="nav-link">
-            <div class="card acc-card">
-                <h2>Accommodations</h2>
-                <p>Stay in nature retreats and mountain-view lodges.</p>
-            </div>
+        <a th:href="@{/matale/accommodations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card acc-card"><h2>Accommodations</h2><p>Eco-lodges and spice garden retreats.</p></div>
         </a>
-
-        <a href="/monaragala/destinations" class="nav-link">
-            <div class="card dest-card">
-                <h2>Destinations</h2>
-                <p>Explore Maligawila, Yudaganawa, and Maragala Hills.</p>
-            </div>
+        <a th:href="@{/matale/destinations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card dest-card"><h2>Destinations</h2><p>Explore Aluvihara Temple and spice plantations.</p></div>
         </a>
-
-        <a href="/monaragala/restaurants" class="nav-link">
-            <div class="card rest-card">
-                <h2>Restaurants</h2>
-                <p>Experience the bold spices of Uva's rural cuisine.</p>
-            </div>
+        <a th:href="@{/matale/restaurants(phaseId=${phaseId})}" class="nav-link">
+            <div class="card rest-card"><h2>Restaurants</h2><p>Savory dishes infused with locally grown spices.</p></div>
         </a>
     </div>
 </div>
@@ -314,10 +305,10 @@
         <div class="footer-links">
             <h4>Destinations</h4>
             <ul>
-                <li><a href="ella.html">Scenic Ella</a></li>
-                <li><a href="monaragala.html">Wild Monaragala</a></li>
-                <li><a href="kandy.html">Sacred Kandy</a></li>
-                <li><a href="galle.html">Historic Galle</a></li>
+                <li><a href="jaffna.html">Jaffna Peninsula</a></li>
+                <li><a href="anuradhapura.html">Ancient Anuradhapura</a></li>
+                <li><a href="polonnaruwa.html">Historic Polonnaruwa</a></li>
+                <li><a href="matale.html">Historic Matale</a></li>
             </ul>
         </div>
         <div class="footer-links">

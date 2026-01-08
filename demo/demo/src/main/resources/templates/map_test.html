@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Path | Phase Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-teal: #1e6460;
+            --accent-teal: #4e9a98;
+            --glass: rgba(255, 255, 255, 0.08);
+            --input-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .page-wrapper {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.9)),
+            url('https://www.ekhohotels.com/wp-content/uploads/2023/11/discover-srilanka-alt.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav { padding: 30px 80px; display: flex; justify-content: flex-start; }
+
+        .logo {
+            font-size: 22px; font-weight: 600; letter-spacing: 5px;
+            text-transform: uppercase; border-left: 3px solid var(--accent-teal);
+            padding-left: 20px; text-decoration: none; color: white;
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 50px;
+            padding: 0 80px 60px;
+            flex: 1;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .map-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .custom-map-container {
+            position: relative;
+            background: rgba(0,0,0,0.4);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            padding: 10px;
+        }
+
+        .base-map { width: 100%; height: auto; display: block; border-radius: 20px; }
+
+        .map-label {
+            font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--accent-teal); font-weight: 600; text-align: center;
+        }
+
+        .pin {
+            position: absolute;
+            width: 32px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+            transform: translate(-50%, -50%);
+        }
+        .pin:hover { transform: translate(-50%, -60%) scale(1.25); filter: drop-shadow(0 0 12px white); }
+
+        .phase-card {
+            background: var(--glass);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 45px;
+            border-radius: 35px;
+            width: 100%;
+        }
+
+        .phase-card h2 { font-size: 28px; margin-bottom: 8px; font-weight: 700; }
+        .phase-card p { font-size: 13px; color: #ccc; margin-bottom: 25px; }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block; font-size: 10px; text-transform: uppercase;
+            letter-spacing: 2px; margin-bottom: 8px; color: var(--accent-teal); font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%; padding: 14px 18px; border-radius: 12px;
+            border: none; background: var(--input-bg); color: #222;
+            font-size: 14px; outline: none; font-weight: 500;
+        }
+
+        .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        .btn-add {
+            width: 100%; padding: 16px; background: var(--primary-teal);
+            color: white; border: none; border-radius: 12px;
+            font-weight: 600; font-size: 13px; text-transform: uppercase;
+            letter-spacing: 2px; cursor: pointer; transition: 0.3s; margin-top: 10px;
+        }
+        .btn-add:hover { background: var(--accent-teal); transform: translateY(-2px); }
+
+        footer { background: rgba(0, 0, 0, 0.9); padding: 60px 80px 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-section h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; }
+        .footer-section a { color: #777; text-decoration: none; font-size: 13px; transition: 0.3s; }
+
+        @media (max-width: 1100px) {
+            .dashboard-container { grid-template-columns: 1fr; padding: 20px 40px; }
+            .map-box { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <nav>
+        <a th:href="@{/trip}" class="logo">CEYLON PATH</a>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="map-box">
+            <span class="map-label">Select Destination</span>
+            <div class="custom-map-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Sri_Lanka_relief_location_map.jpg/960px-Sri_Lanka_relief_location_map.jpg" class="base-map">
+
+                <div class="pin" style="top: 7%; left: 47%;" data-name="jaffna"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Jaffna-sticker%20(1).png?raw=true" width="32"></div>
+                <div class="pin" style="top: 25%; left: 44%;" data-name="Anuradhapura"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Anu-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 32%; left: 58%;" data-name="Polonnaruwa"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Polo-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 27%; left: 68%;" data-name="trincomalee"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Trinco-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 42%; left: 74%;" data-name="batticaloa"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Batticaloa-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 41%; left: 51%;" data-name="matale"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Matale-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 48%; left: 50%;" data-name="kandy"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Kandy-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 56%; left: 52%;" data-name="Nuwara_Eliya"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/NEliya-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 51%; left: 43%;" data-name="kegalle"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Kegalle-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 59%; left: 34%;" data-name="colombo"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/colombo-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 61%; left: 63%;" data-name="monaragala"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Matale-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 72%; left: 68%;" data-name="yala"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Yala-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 83%; left: 38%;" data-name="galle"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Galle-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 87%; left: 45%;" data-name="matara"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Matara-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 59%; left: 58%;" data-name="ella"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Matale-sticker.png?raw=true" width="32"></div>
+            </div>
+        </div>
+
+        <div class="form-panel">
+            <div class="phase-card">
+                <h2>Journey Phase</h2>
+                <p>Pinpoint your next destination and set your timeline.</p>
+
+                <form id="phaseForm">
+                    <div class="form-group">
+                        <label for="area">Destination Area</label>
+                        <input type="text" id="area" name="area" placeholder="Select on map" required readonly>
+                    </div>
+
+                    <div class="date-row">
+                        <div class="form-group">
+                            <label for="startdate">Start Date</label>
+                            <input type="date" id="startdate" name="startDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="enddate">End Date</label>
+                            <input type="date" id="enddate" name="endDate" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-add">Add Phase & Continue</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <div class="logo" style="font-size: 16px; margin-bottom: 20px;">CEYLON PATH</div>
+                <p style="color: #666; font-size: 13px; line-height: 1.6;">Bespoke travel experiences across Sri Lanka.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigate</h4>
+                <ul><li><a href="#">Explore</a></li></ul>
+            </div>
+            <div class="footer-section"><h4>Brand</h4><ul><li><a href="#">Our Story</a></li></ul></div>
+            <div class="footer-section"><h4>Support</h4><ul><li><a href="#">Contact</a></li></ul></div>
+        </div>
+        <div style="margin-top:40px; text-align:center; color:#444; font-size:10px; letter-spacing:2px;">
+            &copy; 2025 CEYLON PATH TRAVELS.
+        </div>
+    </footer>
+</div>
+
+<script>
+    const pins = document.querySelectorAll('.pin');
+    const areaInput = document.getElementById('area');
+    const phaseForm = document.getElementById('phaseForm');
+
+
+    pins.forEach(pin => {
+        pin.addEventListener('click', function() {
+            const cityName = this.getAttribute('data-name');
+            areaInput.value = cityName;
+
+            // Visual feedback
+            pins.forEach(p => p.style.filter = "brightness(0.6)");
+            this.style.filter = "brightness(1.3) drop-shadow(0 0 10px white)";
+        });
+    });
+
+
+    phaseForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const cityName = areaInput.value;
+
+
+        const phaseData = {
+            area: cityName,
+            startDate: document.getElementById('startdate').value,
+            endDate: document.getElementById('enddate').value
+        };
+
+
+        fetch('/api/phases/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(phaseData)
+        })
+            .then(async response => {
+                if (!response.ok) {
+                    const text = await response.text();
+                    throw new Error(text || "Session expired or database error.");
+                }
+                return response.json();
+            })
+            .then(savedPhase => {
+
+                window.location.href = "/cities/" + cityName + "?phaseId=" + savedPhase.phaseId;
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("Could not add phase: " + error.message);
+            });
+    });
+</script>
+
+</body>
+</html>

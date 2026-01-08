@@ -9,6 +9,6 @@ import java.util.List;
 public interface RestaurantRepository extends JpaRepository<Restaurant, Long> {
     Restaurant findByRestaurantName(String restaurantName);
 
-    // Add this to filter Jaffna restaurants by ID range
+
     List<Restaurant> findByRestaurantIdBetween(Long start, Long end);
 }

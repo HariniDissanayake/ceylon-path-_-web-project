@@ -1,30 +1,40 @@
 package com.example.demo.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.springframework.data.repository.cdi.Eager;
-
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-
+@Table(name = "accommodationselect")
 public class AccommodationSelect {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long accommodationSelectId;
 
     private LocalDateTime accommodationStartTime;
     private LocalDateTime accommodationEndTime;
-    private Double totalAccommodationPrice;
 
-    // ----- Getters and Setters -----
+    @ManyToOne
+    @JoinColumn(name = "phaseId")
+    private Phase phase;
+
+    @ManyToOne
+    @JoinColumn(name = "accommodationId")
+    private Accommodation accommodation;
+
+    // --- Constructors ---
+
+    public AccommodationSelect() {
+    }
+
+    public AccommodationSelect(LocalDateTime accommodationStartTime, LocalDateTime accommodationEndTime, Phase phase, Accommodation accommodation) {
+        this.accommodationStartTime = accommodationStartTime;
+        this.accommodationEndTime = accommodationEndTime;
+        this.phase = phase;
+        this.accommodation = accommodation;
+    }
+
+
 
     public Long getAccommodationSelectId() {
         return accommodationSelectId;
@@ -50,23 +60,19 @@ public class AccommodationSelect {
         this.accommodationEndTime = accommodationEndTime;
     }
 
-    public Double getTotalAccommodationPrice() {
-        return totalAccommodationPrice;
+    public Phase getPhase() {
+        return phase;
     }
 
-    public void setTotalAccommodationPrice(Double totalAccommodationPrice) {
-        this.totalAccommodationPrice = totalAccommodationPrice;
+    public void setPhase(Phase phase) {
+        this.phase = phase;
     }
 
-    @ManyToOne
-    @JoinColumn(name = "phaseId")
-    private Phase phase;
+    public Accommodation getAccommodation() {
+        return accommodation;
+    }
 
-    @ManyToOne
-    @JoinColumn(name = "accommodationId")
-    private Accommodation accommodation;
-
-
-
-
+    public void setAccommodation(Accommodation accommodation) {
+        this.accommodation = accommodation;
+    }
 }

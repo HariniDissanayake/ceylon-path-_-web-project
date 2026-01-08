@@ -28,10 +28,7 @@ public class PlaceSelectController {
     public PlaceSelect getPlaceSelectById(@PathVariable Long placeSelectId) {
         return placeSelectService.getPlaceSelectById(placeSelectId);
     }
-    @GetMapping("/name/{placeSelectName}")
-    public PlaceSelect getPlaceSelectByName(@PathVariable String placeSelectName) {
-        return placeSelectService.getPlaceSelectByName(placeSelectName);
-    }
+
     @PutMapping("/{placeSelectId}")
     public PlaceSelect updatePlaceSelect(@PathVariable Long placeSelectId, @RequestBody PlaceSelect placeSelect) {
         return placeSelectService.updatePlaceSelect(placeSelectId, placeSelect);

@@ -1,7 +1,9 @@
 package com.example.demo.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Table(name = "phase")
@@ -21,12 +23,48 @@ public class Phase {
 
     @ManyToOne
     @JoinColumn(name = "trip_id") // Matches your DB column
+    @JsonIgnore
     private Trip trip;
+    @OneToMany(mappedBy = "phase", cascade = CascadeType.ALL)
+    private List<AccommodationSelect> accommodationSelects;
 
-    // Constructors
+    @OneToMany(mappedBy = "phase", cascade = CascadeType.ALL)
+    private List<PlaceSelect> placeSelects;
+
+    @OneToMany(mappedBy = "phase", cascade = CascadeType.ALL)
+    private List<RestaurantSelect> restaurantSelects;
+
+
+
+
+    public List<AccommodationSelect> getAccommodationSelects() {
+        return accommodationSelects;
+    }
+
+    public void setAccommodationSelects(List<AccommodationSelect> accommodationSelects) {
+        this.accommodationSelects = accommodationSelects;
+    }
+
+    public List<PlaceSelect> getPlaceSelects() {
+        return placeSelects;
+    }
+
+    public void setPlaceSelects(List<PlaceSelect> placeSelects) {
+        this.placeSelects = placeSelects;
+    }
+
+    public List<RestaurantSelect> getRestaurantSelects() {
+        return restaurantSelects;
+    }
+
+    public void setRestaurantSelects(List<RestaurantSelect> restaurantSelects) {
+        this.restaurantSelects = restaurantSelects;
+    }
+
+
+
     public Phase() {}
 
-    // Getters and Setters
     public Long getPhaseId() { return phaseId; }
     public void setPhaseId(Long phaseId) { this.phaseId = phaseId; }
     public String getArea() { return area; }

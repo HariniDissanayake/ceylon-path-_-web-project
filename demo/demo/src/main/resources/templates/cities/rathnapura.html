@@ -280,25 +280,14 @@
     </div>
 
     <div class="cards-wrapper">
-        <a href="/matale/accommodations" class="nav-link">
-            <div class="card acc-card">
-                <h2>Accommodations</h2>
-                <p>Stay amidst the lush spice gardens and misty hills.</p>
-            </div>
+        <a th:href="@{/rathnapura/accommodations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card acc-card"><h2>Accommodations</h2><p>Resorts in the world-renowned City of Gems.</p></div>
         </a>
-
-        <a href="/matale/destinations" class="nav-link">
-            <div class="card dest-card">
-                <h2>Destinations</h2>
-                <p>Explore Aluvihara Temple and the Knuckles Range.</p>
-            </div>
+        <a th:href="@{/rathnapura/destinations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card dest-card"><h2>Destinations</h2><p>Explore gem mines and the Saman Devalaya.</p></div>
         </a>
-
-        <a href="/matale/cuisine" class="nav-link">
-            <div class="card rest-card">
-                <h2>Cuisine</h2>
-                <p>Taste the aromatic heritage of Matale's spice gardens.</p>
-            </div>
+        <a th:href="@{/rathnapura/restaurants(phaseId=${phaseId})}" class="nav-link">
+            <div class="card rest-card"><h2>Restaurants</h2><p>Authentic dishes from the wet zone rainforests.</p></div>
         </a>
     </div>
 </div>

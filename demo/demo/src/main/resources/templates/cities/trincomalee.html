@@ -284,25 +284,14 @@
   </div>
 
   <div class="cards-wrapper">
-    <a href="/trincomalee/accommodations" class="nav-link">
-      <div class="card acc-card">
-        <h2>Accommodations</h2>
-        <p>Stay in beachfront resorts and tranquil villas by the bay.</p>
-      </div>
+    <a th:href="@{/trincomalee/accommodations(phaseId=${phaseId})}" class="nav-link">
+      <div class="card acc-card"><h2>Accommodations</h2><p>Ocean-view resorts on the deep natural harbor.</p></div>
     </a>
-
-    <a href="/trincomalee/destinations" class="nav-link">
-      <div class="card dest-card">
-        <h2>Destinations</h2>
-        <p>Explore Pigeon Island, Koneswaram Temple, and the harbor.</p>
-      </div>
+    <a th:href="@{/trincomalee/destinations(phaseId=${phaseId})}" class="nav-link">
+      <div class="card dest-card"><h2>Destinations</h2><p>Visit Nilaveli beach and Koneswaram Temple.</p></div>
     </a>
-
-    <a href="/trincomalee/restaurants" class="nav-link">
-      <div class="card rest-card">
-        <h2>Restaurants</h2>
-        <p>Savor fresh ocean catches and authentic eastern spices.</p>
-      </div>
+    <a th:href="@{/trincomalee/restaurants(phaseId=${phaseId})}" class="nav-link">
+      <div class="card rest-card"><h2>Restaurants</h2><p>Coastal east-coast dining and fresh catches.</p></div>
     </a>
   </div>
 </div>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve Your Table | Ceylon Path</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-teal: #1e6460;
+      --accent-teal: #4e9a98;
+      --glass-white: rgba(255, 255, 255, 0.07);
+      --input-fill: rgba(255, 255, 255, 0.98);
+      --bg-black: #050505;
+      --border-color: #1a1a1a;
+      --nav-glass: rgba(0, 0, 0, 0.5);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-black);
+      color: white;
+      min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+
+
+    header.top-header {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      padding: 40px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      border-left: 3px solid var(--accent-teal);
+      padding-left: 20px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      list-style: none;
+      background: var(--nav-glass);
+      padding: 10px 25px;
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 8px 15px;
+      transition: 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent-teal); }
+
+
+    .page-container {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+      url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 20px 80px;
+    }
+
+    .booking-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .booking-header h1 {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .restaurant-highlight {
+      color: var(--accent-teal);
+      display: block;
+      font-size: 18px;
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+    }
+
+    .form-card {
+      background: var(--glass-white);
+      backdrop-filter: blur(35px);
+      -webkit-backdrop-filter: blur(35px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 50px;
+      border-radius: 40px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-teal);
+      font-weight: 600;
+    }
+
+    .form-group input {
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: none;
+      background: var(--input-fill);
+      color: #222;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .btn-confirm {
+      width: 100%;
+      background: var(--primary-teal);
+      color: white;
+      border: none;
+      padding: 20px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn-confirm:hover {
+      background: var(--accent-teal);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(30, 100, 96, 0.3);
+    }
+
+
+    .sideshow-footer {
+      background: var(--bg-black);
+      padding: 80px 8% 30px;
+      border-top: 1px solid var(--border-color);
+      color: white;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 50px;
+      margin-bottom: 60px;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+      color: var(--accent-teal);
+      text-transform: uppercase;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 12px; }
+    .footer-col a { color: #888; text-decoration: none; font-size: 13px; transition: 0.3s; }
+    .footer-col a:hover { color: white; }
+
+    .footer-bottom {
+      border-top: 1px solid #1a1a1a;
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #444;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 992px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      header.top-header { padding: 30px; flex-direction: column; }
+      .nav-links { display: none; }
+      .logo { margin-bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-container">
+  <header class="top-header">
+    <a th:href="@{/static}" class="logo">CEYLON PATH</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a th:href="@{/static}">Home</a></li>
+        <li><a th:href="@{/static}">About</a></li>
+        <li><a th:href="@{/static}">Services</a></li>
+        <li><a th:href="@{/static}">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="booking-header">
+      <h1>Reserve Your Table</h1>
+      <span class="restaurant-highlight" th:text="${restaurantName}">Exquisite Dining</span>
+    </div>
+
+    <div class="form-card">
+      <form th:action="@{/restaurant/save}" method="POST">
+        <input type="hidden" name="restaurantId" th:value="${restaurantId}">
+        <input type="hidden" name="phaseId" th:value="${phaseId}">
+        <input type="hidden" name="cityName" th:value="${cityName}">
+
+        <div class="form-group">
+          <label for="cameTime">Arrival Time</label>
+          <input type="datetime-local" id="cameTime" name="cameTime" required>
+        </div>
+
+        <div class="form-group">
+          <label for="endTime">Departure Time</label>
+          <input type="datetime-local" id="endTime" name="endTime" required>
+        </div>
+
+        <button type="submit" class="btn-confirm">Confirm & Add to My Plan</button>
+      </form>
+      <p style="margin-top: 25px; text-align: center; font-size: 13px; color: rgba(255,255,255,0.5);">
+        Experience the finest culinary journey in Sri Lanka.
+      </p>
+    </div>
+  </main>
+</div>
+
+<footer class="sideshow-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <a th:href="@{/static}" class="logo" style="margin-bottom: 20px; display: inline-block;">CEYLON PATH</a>
+      <p style="color: #666; font-size: 13px; margin-top: 20px; line-height: 1.8;">
+        CEYLON PATH – Your complete guide to discovering Sri Lanka, your way. Plan, customize, and organize your entire trip through a single platform.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>EXPLORE</h4>
+      <ul>
+        <li><a th:href="@{/static}">Home</a></li>
+        <li><a th:href="@{/static}">About Us</a></li>
+        <li><a th:href="@{/static}">Services</a></li>
+        <li><a th:href="@{/static}">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>RESOURCES</h4>
+      <ul>
+        <li><a href="#">Destinations</a></li>
+        <li><a href="#">Accommodations</a></li>
+        <li><a href="#">Restaurants</a></li>
+        <li><a href="#">Travel Ideas</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>LEGAL</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 CEYLON PATH. ALL RIGHTS RESERVED.</p>
+    <p>POWERED BY TRIPEASE TECHNOLOGY</p>
+  </div>
+</footer>
+
+</body>
+</html>

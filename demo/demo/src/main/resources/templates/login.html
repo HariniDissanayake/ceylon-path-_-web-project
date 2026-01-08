@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,66 +7,78 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-teal: #1e6460;
-            --accent-teal: #4e9a98;
-            --bg-dark: #050505;
-            --glass: rgba(255, 255, 255, 0.12);
+            --primary-teal: #4e9a98;
+            --overlay-light: rgba(0, 0, 0, 0.4);
+            --overlay-deep: rgba(0, 0, 0, 0.7);
+            --bg-black: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body, html {
-            margin: 0;
-            padding: 0;
             font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-dark);
+            background-color: var(--bg-black);
             color: white;
             overflow-x: hidden;
+            scroll-behavior: smooth;
         }
 
-        /* Hero Section for Login */
-        .login-hero {
-            min-height: 100vh;
+
+        header {
+            position: absolute;
+            top: 0;
             width: 100%;
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)),
+            padding: 40px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            border-left: 3px solid var(--primary-teal);
+            padding-left: 15px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links { display: flex; gap: 35px; list-style: none; }
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary-teal); }
+
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(var(--overlay-light), var(--overlay-deep)),
             url('https://www.ekhohotels.com/wp-content/uploads/2023/11/discover-srilanka-alt.jpg');
             background-size: cover;
             background-position: center;
             display: flex;
-            flex-direction: column;
-        }
-
-        nav {
-            padding: 40px 80px;
-            display: flex;
-            justify-content: flex-start;
-        }
-
-        /* Unified Logo Style */
-        .logo {
-            font-size: 24px;
-            font-weight: 600;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            border-left: 3px solid var(--accent-teal);
-            padding-left: 20px;
-            text-decoration: none;
-            color: white;
-        }
-
-        /* Login Center Area */
-        .login-container {
-            flex: 1;
-            display: flex;
-            justify-content: center;
             align-items: center;
-            padding: 40px;
+            justify-content: center;
+            padding: 0 80px;
         }
 
         .login-card {
             background: var(--glass);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 60px 50px;
-            border-radius: 40px;
+            border: 1px solid var(--glass-border);
+            padding: 50px;
+            border-radius: 12px;
             width: 100%;
             max-width: 450px;
             text-align: center;
@@ -74,199 +86,213 @@
             animation: fadeInUp 1s ease;
         }
 
-        .login-card h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 32px;
-            margin-bottom: 10px;
-        }
+        .form-group { text-align: left; margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; color: var(--primary-teal); font-weight: 600; }
+        .form-group input { width: 100%; padding: 15px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255, 255, 255, 0.95); color: #111; outline: none; }
 
-        .login-card p.subtitle {
-            font-size: 14px;
-            color: #ccc;
-            margin-bottom: 40px;
-            font-weight: 300;
-        }
+        .btn-login { width: 100%; padding: 18px; background: var(--primary-teal); color: white; border: none; border-radius: 5px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: 0.4s; }
+        .btn-login:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
 
-        .form-group {
-            text-align: left;
-            margin-bottom: 25px;
-        }
 
-        .form-group label {
-            display: block;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-            color: var(--accent-teal);
-        }
+        .section { padding: 100px 8%; }
+        .title-group { margin-bottom: 40px; border-left: 3px solid var(--primary-teal); padding-left: 20px; }
+        .highlight { color: var(--primary-teal); }
 
-        .form-group input {
-            width: 100%;
-            padding: 15px 20px;
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.1);
-            background: rgba(255, 255, 255, 0.95);
-            color: #333;
-            font-size: 15px;
-            outline: none;
-            transition: 0.3s;
-        }
-
-        .form-group input:focus {
-            border-color: var(--accent-teal);
-            box-shadow: 0 0 10px rgba(78, 154, 152, 0.2);
-        }
-
-        .btn-login {
-            width: 100%;
-            padding: 16px;
-            background: var(--primary-teal);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 16px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            cursor: pointer;
-            transition: 0.4s;
-            margin-top: 10px;
-        }
-
-        .btn-login:hover {
-            background: var(--accent-teal);
-            transform: translateY(-2px);
-        }
-
-        /* Footer Style */
-        footer {
-            background: var(--bg-dark);
-            padding: 80px 80px 40px;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .footer-grid {
+        .services-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 50px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
         }
-
-        .footer-section h4 {
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 25px;
-            color: white;
-        }
-
-        .footer-section ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .footer-section li {
-            margin-bottom: 12px;
-        }
-
-        .footer-section a {
-            color: #666;
-            text-decoration: none;
-            font-size: 14px;
+        .service-card {
+            background: #111;
+            padding: 30px;
+            border: 1px solid #222;
             transition: 0.3s;
         }
+        .service-card:hover { border-color: var(--primary-teal); background: #161616; }
 
-        .footer-section a:hover {
-            color: var(--accent-teal);
-        }
 
-        .copyright {
-            margin-top: 60px;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            text-align: center;
-            font-size: 11px;
-            color: #444;
-            letter-spacing: 1px;
-        }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; background: #0d0d0d; padding: 60px; border-radius: 4px; }
+        .contact-wrapper input, .contact-wrapper textarea { width: 100%; padding: 15px; background: #1a1a1a; border: 1px solid #333; color: white; margin-bottom: 20px; outline: none; }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        .btn-main { background: var(--primary-teal); color: white; padding: 15px; font-weight: 700; text-transform: uppercase; border: none; cursor: pointer; transition: 0.3s; }
+        .btn-main:hover { background: #3d7d7b; }
 
-        @media (max-width: 768px) {
-            nav, footer { padding: 40px; }
-            .footer-grid { grid-template-columns: 1fr; }
+
+        .sideshow-footer { background: #050505; padding: 80px 8% 30px; border-top: 1px solid #222; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; margin-bottom: 60px; }
+        .footer-col h4 { font-size: 13px; letter-spacing: 2px; margin-bottom: 25px; color: var(--primary-teal); text-transform: uppercase; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: #888; text-decoration: none; font-size: 13px; transition: 0.3s; }
+        .footer-col a:hover { color: white; }
+
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-btn { color: #888; text-decoration: none; font-size: 14px; }
+        .social-btn:hover { color: white; }
+
+        .footer-bottom { border-top: 1px solid #1a1a1a; padding-top: 30px; display: flex; justify-content: space-between; font-size: 11px; color: #444; letter-spacing: 1px; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 992px) {
+            .footer-grid, .contact-wrapper { grid-template-columns: 1fr; }
+            header { padding: 30px; flex-direction: column; }
+            .nav-links { gap: 15px; }
         }
     </style>
 </head>
 <body>
 
-<section class="login-hero">
+<header>
+    <a th:href="@{/}" class="logo">CEYLON PATH</a>
     <nav>
-        <a href="/" class="logo">CEYLON PATH</a>
+        <ul class="nav-links">
+            <li><a th:href="@{/#home}">Home</a></li>
+            <li><a th:href="@{/#about}">About</a></li>
+            <li><a th:href="@{/#services}">Services</a></li>
+            <li><a th:href="@{/#contact}">Contact</a></li>
+        </ul>
     </nav>
+</header>
 
-    <div class="login-container">
-        <div class="login-card">
-            <h2>Welcome Back</h2>
-            <p class="subtitle">Please enter your credentials to access your account.</p>
+<section class="hero" id="home">
+    <div class="login-card">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 32px; margin-bottom: 10px;">Welcome <span class="highlight">Back</span></h2>
+        <p style="color: #ccc; font-size: 14px; margin-bottom: 30px;">Access your TripEase management dashboard.</p>
 
-            <form action="/login" method="POST">
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" placeholder="name@example.com" required>
-                </div>
+        <div th:if="${error}" style="background: rgba(255,0,0,0.2); border: 1px solid #ff4444; color: white; padding: 10px; border-radius: 5px; margin-bottom: 20px; font-size: 13px;">
+            <span th:text="${error}"></span>
+        </div>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="••••••••" required>
-                </div>
+        <form th:action="@{/login}" method="POST">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="name@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-login">Sign In</button>
+        </form>
 
-                <button type="submit" class="btn-login">Sign In</button>
-            </form>
+        <p style="margin-top: 25px; font-size: 13px; color: #888;">
+            New traveler? <a th:href="@{/register}" style="color: white; text-decoration: none; font-weight: 600;">Create Account</a>
+        </p>
+    </div>
+</section>
 
-            <p style="margin-top: 30px; font-size: 13px; color: #888;">
-                New to Ceylon Path? <a href="/signup" style="color: white; text-decoration: none; font-weight: 600;">Create Account</a>
-            </p>
+<section class="section" id="about">
+    <div class="title-group">
+        <h2>ABOUT <span class="highlight">CEYLON PATH</span></h2>
+    </div>
+    <div style="max-width: 900px; line-height: 1.8;">
+        <p>CEYLON PATH is a personalized travel planning platform designed for tourists who want to explore Sri Lanka with ease and flexibility. Our website allows travelers to plan their entire journey from A to Z in one place.</p>
+        <br>
+        <p>Tourists can choose the destinations they want to visit, select suitable accommodations, pick restaurants, and customize their travel plan based on their preferences. All destinations across Sri Lanka are organized place-wise, making trip planning simple and efficient.</p>
+        <br>
+        <p class="highlight" style="font-weight: 600;">CEYLON PATH provides complete information, creative travel ideas, and booking options to help tourists enjoy a smooth, memorable, and well-planned Sri Lankan experience.</p>
+    </div>
+</section>
+
+<section class="section" id="services" style="background: #080808;">
+    <div class="title-group">
+        <h2>OUR <span class="highlight">SERVICES</span></h2>
+        <p style="margin-top: 10px; color: #888;">Complete end-to-end travel planning solutions.</p>
+    </div>
+    <div class="services-grid">
+        <div class="service-card">
+            <h4 class="highlight">Tour Planning</h4>
+            <p style="font-size: 13px; margin-top: 10px;">Personalized tour planning across all regions of Sri Lanka.</p>
+        </div>
+        <div class="service-card">
+            <h4 class="highlight">Destination Selection</h4>
+            <p style="font-size: 13px; margin-top: 10px;">Place-based destination selection and detailed information.</p>
+        </div>
+        <div class="service-card">
+            <h4 class="highlight">Accommodations</h4>
+            <p style="font-size: 13px; margin-top: 10px;">Selection of stays based on your chosen locations.</p>
+        </div>
+        <div class="service-card">
+            <h4 class="highlight">Dining</h4>
+            <p style="font-size: 13px; margin-top: 10px;">Restaurant recommendations near your travel destinations.</p>
+        </div>
+        <div class="service-card">
+            <h4 class="highlight">Customization</h4>
+            <p style="font-size: 13px; margin-top: 10px;">Full trip organization according to your specific preferences.</p>
+        </div>
+        <div class="service-card">
+            <h4 class="highlight">Booking Support</h4>
+            <p style="font-size: 13px; margin-top: 10px;">Support for travel plans and creative island exploration ideas.</p>
         </div>
     </div>
 </section>
 
-<footer>
+<section class="section" id="contact">
+    <div class="contact-wrapper">
+        <div>
+            <div class="title-group">
+                <h2>CONTACT <span class="highlight">US</span></h2>
+            </div>
+            <p style="color: #888; margin-bottom: 30px;">We would love to hear from you! If you have questions or need assistance, feel free to contact us.</p>
+            <p style="font-size: 14px;"><strong>Email:</strong> support@ceylonpath.lk</p>
+            <p style="font-size: 14px;"><strong>Telephone:</strong> +94 XX XXX XXXX</p>
+            <p style="font-size: 14px;"><strong>Fax:</strong> +94 XX XXX XXXX</p>
+
+            <div class="social-links">
+                <a href="#" class="social-btn">Facebook</a>
+                <a href="#" class="social-btn">Instagram</a>
+                <a href="#" class="social-btn">Twitter</a>
+                <a href="#" class="social-btn">LinkedIn</a>
+            </div>
+        </div>
+        <form>
+            <input type="text" placeholder="Name">
+            <input type="email" placeholder="Email">
+            <textarea rows="5" placeholder="Message"></textarea>
+            <button type="submit" class="btn-main" style="width: 100%;">Submit Inquiry</button>
+        </form>
+    </div>
+</section>
+
+<footer class="sideshow-footer">
     <div class="footer-grid">
-        <div class="footer-section">
-            <div class="logo" style="font-size: 18px; margin-bottom: 20px;">CEYLON PATH</div>
-            <p style="color: #666; font-size: 14px; line-height: 1.6;">Your gateway to the soul of Sri Lanka. We curate premium journeys from the historic north to the tropical south.</p>
+        <div class="footer-col">
+            <a href="#" class="logo" style="margin-bottom: 20px;">CEYLON PATH</a>
+            <p style="color: #666; font-size: 13px; margin-top: 20px;">CEYLON PATH – Your complete guide to discovering Sri Lanka, your way. Plan, customize, and organize your entire trip through a single platform.</p>
         </div>
-        <div class="footer-section">
-            <h4>Destinations</h4>
+        <div class="footer-col">
+            <h4>EXPLORE</h4>
             <ul>
-                <li><a href="#">Jaffna</a></li>
-                <li><a href="#">Kandy</a></li>
-                <li><a href="#">Galle</a></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
-        <div class="footer-section">
-            <h4>Information</h4>
+        <div class="footer-col">
+            <h4>RESOURCES</h4>
             <ul>
-                <li><a href="#">Our Story</a></li>
-                <li><a href="#">Travel Blog</a></li>
-                <li><a href="#">Careers</a></li>
+                <li><a href="#">Destinations</a></li>
+                <li><a href="#">Accommodations</a></li>
+                <li><a href="#">Restaurants</a></li>
+                <li><a href="#">Travel Ideas</a></li>
             </ul>
         </div>
-        <div class="footer-section">
-            <h4>Support</h4>
+        <div class="footer-col">
+            <h4>LEGAL</h4>
             <ul>
-                <li><a href="#">Contact Us</a></li>
                 <li><a href="#">Privacy Policy</a></li>
-                <li><a href="#">Terms of Use</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Cookie Policy</a></li>
             </ul>
         </div>
     </div>
-    <div class="copyright">
-        &copy; 2025 CEYLON PATH TRAVELS. ALL RIGHTS RESERVED.
+
+    <div class="footer-bottom">
+        <p>© 2025 CEYLON PATH. ALL RIGHTS RESERVED.</p>
+        <p>POWERED BY TRIPEASE TECHNOLOGY</p>
     </div>
 </footer>
 

@@ -283,25 +283,14 @@
     </div>
 
     <div class="cards-wrapper">
-        <a href="/mulkirigala/accommodations" class="nav-link">
-            <div class="card acc-card">
-                <h2>Accommodations</h2>
-                <p>Stay in eco-friendly retreats near the Tangalle coast.</p>
-            </div>
+        <a th:href="@{/mulkirigala/accommodations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card acc-card"><h2>Accommodations</h2><p>Serene stays near ancient spiritual sites.</p></div>
         </a>
-
-        <a href="/mulkirigala/temple" class="nav-link">
-            <div class="card dest-card">
-                <h2>The Caves</h2>
-                <p>Explore the five terraces and ancient Buddhist murals.</p>
-            </div>
+        <a th:href="@{/mulkirigala/destinations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card dest-card"><h2>Destinations</h2><p>Climb the Mulkirigala Raja Maha Vihara rock temple.</p></div>
         </a>
-
-        <a href="/mulkirigala/nearby" class="nav-link">
-            <div class="card rest-card">
-                <h2>Explore More</h2>
-                <p>Visit the nearby Hummanaya Blowhole and Tangalle beaches.</p>
-            </div>
+        <a th:href="@{/mulkirigala/restaurants(phaseId=${phaseId})}" class="nav-link">
+            <div class="card rest-card"><h2>Restaurants</h2><p>Traditional Southern Sri Lankan village meals.</p></div>
         </a>
     </div>
 </div>

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ceylon Path - Discover Matara</title>
+  <title>Ceylon Path - Discover Nuwara Eliya</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary-teal: #4e9a98;
-      --overlay-dark: rgba(0, 0, 0, 0.45);
+      --overlay-dark: rgba(0, 0, 0, 0.5);
       --glass: rgba(255, 255, 255, 0.1);
     }
 
@@ -25,8 +25,8 @@
     /* Hero Section with Parallax effect */
     .hero-section {
       background: linear-gradient(var(--overlay-dark), rgba(0,0,0,0.85)),
-        /* Requested Matara Background Image */
-      url('https://media-cdn.tripadvisor.com/media/photo-s/0d/fd/37/60/matara.jpg');
+        /* Requested Nuwara Eliya Background Image */
+      url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/2d/1d/0f/img-20161230-041500-366.jpg?w=1200&h=700&s=1');
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -96,7 +96,7 @@
 
     .text-area h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 110px;
+      font-size: 80px;
       margin: 0;
       font-weight: 700;
       line-height: 0.9;
@@ -194,7 +194,7 @@
       transform: translateY(0);
     }
 
-    /* Category Images */
+    /* Images kept as requested */
     .acc-card { background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/584958242.jpg?k=1089d8d75ec651d5ce8a0219c29223b91fb9524dcca5f6c35163030791aa3474&o='); }
     .dest-card { background-image: url('https://www.destinationsrilanka.travel/wp-content/uploads/2025/03/best-image.jpg'); }
     .rest-card { background-image: url('https://i.pinimg.com/1200x/16/17/d4/1617d49504d3dc430c2b34ed70439c49.jpg'); }
@@ -270,39 +270,28 @@
 <div class="hero-section">
   <header>
     <div class="logo">CEYLON PATH</div>
-    <div class="nav-meta">Southern Province &bull; Sri Lanka</div>
+    <div class="nav-meta">Central Province &bull; Sri Lanka</div>
   </header>
 
   <div class="main-content">
     <div class="title-line"></div>
     <div class="text-area">
-      <h1>Matara</h1>
+      <h1>Nuwara Eliya</h1>
       <p>
-        Matara is the vibrant commercial and cultural anchor of the deep south, a city where the Nilwala River gracefully meets the Indian Ocean. Guarded by the unique Star Fort—a masterpiece of Dutch military architecture—and the serene island temple of Parevi Duwa, Matara offers a rare mix of colonial legacy and spiritual calm. From the towering lighthouse at Dondra Head, the southernmost point of the island, to the energetic markets of the town center, Matara is a gateway to the authentic soul of southern Sri Lanka.
+        Known as 'Little England' of Sri Lanka, Nuwara Eliya is a picturesque highland retreat set against a backdrop of emerald tea plantations and misty mountains. At an altitude of 1,868 meters, it offers a cool, crisp climate and colonial-era charm. From the calm waters of Gregory Lake to the manicured lawns of Victoria Park, it is a sanctuary where the heritage of the tea industry meets the breathtaking serenity of the hill country.
       </p>
     </div>
   </div>
 
   <div class="cards-wrapper">
-    <a href="/matara/accommodations" class="nav-link">
-      <div class="card acc-card">
-        <h2>Accommodations</h2>
-        <p>Stay in riverfront bungalows and seaside guest houses.</p>
-      </div>
+    <a th:href="@{/Nuwara_Eliya/accommodations(phaseId=${phaseId})}" class="nav-link">
+      <div class="card acc-card"><h2>Accommodations</h2><p>Colonial-style stays in Little England.</p></div>
     </a>
-
-    <a href="/matara/heritage" class="nav-link">
-      <div class="card dest-card">
-        <h2>Heritage</h2>
-        <p>Visit the Star Fort, the Old Dutch Market, and Parevi Duwa temple.</p>
-      </div>
+    <a th:href="@{/Nuwara_Eliya/destinations(phaseId=${phaseId})}" class="nav-link">
+      <div class="card dest-card"><h2>Destinations</h2><p>Visit tea estates, Lake Gregory, and waterfalls.</p></div>
     </a>
-
-    <a href="/matara/coastal" class="nav-link">
-      <div class="card rest-card">
-        <h2>Coastal</h2>
-        <p>Explore Dondra Head Lighthouse and the nearby Polhena surf breaks.</p>
-      </div>
+    <a th:href="@{/Nuwara_Eliya/restaurants(phaseId=${phaseId})}" class="nav-link">
+      <div class="card rest-card"><h2>Restaurants</h2><p>Warm up with hot tea and cozy highland dining.</p></div>
     </a>
   </div>
 </div>
@@ -311,15 +300,15 @@
   <div class="footer-grid">
     <div class="footer-about">
       <div class="logo" style="margin-bottom: 20px; font-size: 18px;">CEYLON PATH</div>
-      <p>Discovering the southern tip of the island. From the riverbanks of the Nilwala to the cliffs of Dondra Head.</p>
+      <p>Your guide to the cultural triangle and the hidden gems of the teardrop island. Exploring Sri Lanka's heritage one kingdom at a time.</p>
     </div>
     <div class="footer-links">
       <h4>Destinations</h4>
       <ul>
-        <li><a href="matara.html">Historic Matara</a></li>
-        <li><a href="tangalle.html">Pristine Tangalle</a></li>
-        <li><a href="mirissa.html">Mirissa Bay</a></li>
-        <li><a href="galle.html">Galle Fort</a></li>
+        <li><a href="kandy.html">Sacred Kandy</a></li>
+        <li><a href="nuwara-eliya.html">Misty Nuwara Eliya</a></li>
+        <li><a href="ella.html">Scenic Ella</a></li>
+        <li><a href="galle.html">Historic Galle</a></li>
       </ul>
     </div>
     <div class="footer-links">

@@ -23,7 +23,7 @@ public class TravelMode {
     private String travelModeLink;
     private String travelModeCost;
 
-    // ----- Getters and Setters -----
+
 
     public Long getTravelModeId() {
         return travelModeId;

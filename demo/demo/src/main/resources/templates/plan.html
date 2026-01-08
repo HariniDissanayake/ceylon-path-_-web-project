@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Path | Your Bespoke Itinerary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-teal: #1e6460;
+            --accent-teal: #4e9a98;
+            --bg-black: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border-color: #1a1a1a;
+            --danger: #ff4d4d;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-black);
+            color: white;
+            margin: 0;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)),
+            url('https://images.unsplash.com/photo-1552423127-b452e6750036?q=80&w=2070&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        .top-nav {
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            border-left: 3px solid var(--accent-teal);
+            padding-left: 15px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-map {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid var(--accent-teal);
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .btn-map:hover { background: var(--accent-teal); }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px 100px; }
+
+        header { text-align: center; margin-bottom: 80px; }
+        header h1 { font-family: 'Playfair Display', serif; font-size: 60px; margin-bottom: 10px; margin-top: 20px; }
+        .trip-meta { color: var(--accent-teal); letter-spacing: 4px; text-transform: uppercase; font-size: 14px; }
+
+
+        .timeline { position: relative; border-left: 2px solid var(--glass); margin-left: 20px; padding-left: 40px; }
+        .phase-block { margin-bottom: 80px; position: relative; }
+        .phase-block::before {
+            content: ''; position: absolute; left: -51px; top: 0;
+            width: 20px; height: 20px; background: var(--accent-teal);
+            border-radius: 50%; box-shadow: 0 0 20px var(--accent-teal);
+        }
+
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        .phase-header h2 { font-size: 32px; font-family: 'Playfair Display', serif; color: #fff; margin: 0; }
+        .phase-date { font-size: 13px; color: var(--accent-teal); text-transform: uppercase; letter-spacing: 2px; display: block; }
+
+
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .item-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 25px;
+            transition: 0.3s;
+            position: relative;
+        }
+        .item-card:hover { border-color: var(--accent-teal); transform: translateY(-5px); }
+
+        .btn-delete-item {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.3);
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        .btn-delete-item:hover { color: var(--danger); }
+
+        .btn-delete-phase {
+            background: none;
+            border: 1px solid rgba(255,77,77,0.3);
+            color: var(--danger);
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-delete-phase:hover { background: var(--danger); color: white; }
+
+        .category-tag {
+            font-size: 10px; text-transform: uppercase; letter-spacing: 2px;
+            padding: 4px 10px; border-radius: 50px; background: rgba(78, 154, 152, 0.2);
+            color: var(--accent-teal); margin-bottom: 15px; display: inline-block;
+        }
+
+        .item-name { font-weight: 600; font-size: 18px; margin-bottom: 5px; display: block; padding-right: 20px;}
+        .item-time { font-size: 12px; color: #888; display: block; }
+        .no-data { color: #555; font-style: italic; font-size: 13px; grid-column: 1/-1; }
+
+        .floating-actions {
+            position: fixed; bottom: 40px; right: 40px;
+            display: flex; gap: 15px;
+            z-index: 1000;
+        }
+
+        .print-btn {
+            background: var(--primary-teal); color: white; padding: 15px 30px;
+            border-radius: 50px; text-decoration: none; font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: none; cursor: pointer;
+        }
+
+        .sideshow-footer {
+            background: #050505; padding: 80px 8% 30px;
+            border-top: 1px solid var(--border-color); color: white;
+        }
+
+        @media print {
+            .floating-actions, .top-nav, .btn-delete-item, .btn-delete-phase { display: none !important; }
+            body { background: white !important; color: black; }
+            .item-card { border: 1px solid #ddd; background: #fff; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <a th:href="@{/}" class="logo">CEYLON PATH</a>
+    <a th:href="@{/map_test}" class="btn-map">← Back to Map</a>
+</nav>
+
+<div class="container">
+    <header>
+        <div class="trip-meta" th:text="${trip.startDate} + ' — ' + ${trip.endDate}">DATES</div>
+        <h1 th:text="${trip.tripName}">Trip Name</h1>
+        <p style="color: #888; max-width: 600px; margin: 0 auto;" th:text="${trip.tripDescription}">Description</p>
+    </header>
+
+    <div class="timeline">
+        <div class="phase-block" th:each="phase : ${trip.phases}">
+            <div class="phase-header">
+                <div>
+                    <span class="phase-date" th:text="${phase.startDate} + ' to ' + ${phase.endDate}">Date Range</span>
+                    <h2 th:text="${phase.area}">Destination Name</h2>
+                </div>
+                <form th:action="@{/phase/delete}" method="POST" onsubmit="return confirm('Delete this entire phase?')">
+                    <input type="hidden" name="phaseId" th:value="${phase.phaseId}">
+                    <input type="hidden" name="tripId" th:value="${trip.tripId}">
+                    <button type="submit" class="btn-delete-phase">Delete Phase</button>
+                </form>
+            </div>
+
+            <div class="grid-container">
+                <div class="item-card" th:each="acc : ${phase.accommodationSelects}">
+                    <form th:action="@{/accommodation/delete}" method="POST">
+                        <input type="hidden" name="accSelectId" th:value="${acc.accommodationSelectId}">
+                        <input type="hidden" name="tripId" th:value="${trip.tripId}">
+                        <button type="submit" class="btn-delete-item" title="Remove">&times;</button>
+                    </form>
+                    <span class="category-tag">Accommodation</span>
+                    <span class="item-name" th:text="${acc.accommodation.accommodationName}">Hotel</span>
+                    <span class="item-time" th:text="${#temporals.format(acc.accommodationStartTime, 'MMM dd, hh:mm a')}">Time</span>
+                </div>
+
+                <div class="item-card" th:each="ps : ${phase.placeSelects}">
+                    <form th:action="@{/place/delete-item}" method="POST">
+                        <input type="hidden" name="placeSelectId" th:value="${ps.placeSelectId}">
+                        <input type="hidden" name="tripId" th:value="${trip.tripId}">
+                        <button type="submit" class="btn-delete-item" title="Remove">&times;</button>
+                    </form>
+                    <span class="category-tag">Destination</span>
+                    <span class="item-name" th:text="${ps.place.placeName}">Place</span>
+                    <span class="item-time" th:text="${ps.startDate}">Date</span>
+                </div>
+
+                <div class="item-card" th:each="rs : ${phase.restaurantSelects}">
+                    <form th:action="@{/restaurant/delete-item}" method="POST">
+                        <input type="hidden" name="restaurantSelectId" th:value="${rs.restaurantSelectId}">
+                        <input type="hidden" name="tripId" th:value="${trip.tripId}">
+                        <button type="submit" class="btn-delete-item" title="Remove">&times;</button>
+                    </form>
+                    <span class="category-tag">Dining</span>
+                    <span class="item-name" th:text="${rs.restaurant.restaurantName}">Restaurant</span>
+                    <span class="item-time" th:text="${#temporals.format(rs.cameTime, 'hh:mm a')}">Time</span>
+                </div>
+
+                <p class="no-data" th:if="${#lists.isEmpty(phase.accommodationSelects) and #lists.isEmpty(phase.placeSelects) and #lists.isEmpty(phase.restaurantSelects)}">
+                    No items added to this phase yet.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-actions">
+        <button onclick="window.print()" class="print-btn">Download PDF Itinerary</button>
+    </div>
+</div>
+
+<footer class="sideshow-footer">
+</footer>
+
+</body>
+</html>

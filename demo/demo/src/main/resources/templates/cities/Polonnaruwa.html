@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ceylon Path - Discover Tangalle Beach</title>
+    <title>Ceylon Path - Discover Polonnaruwa</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-teal: #4e9a98;
-            --overlay-dark: rgba(0, 0, 0, 0.4);
+            --overlay-dark: rgba(0, 0, 0, 0.5);
             --glass: rgba(255, 255, 255, 0.1);
         }
 
@@ -22,10 +22,10 @@
             background-color: #000;
         }
 
+        /* Hero Section with Parallax effect */
         .hero-section {
-            background: linear-gradient(var(--overlay-dark), rgba(0,0,0,0.8)),
-                /* Requested Tangalle Background Image */
-            url('https://afar.brightspotcdn.com/dims4/default/ef7e6a8/2147483647/strip/true/crop/1166x800+217+0/resize/660x453!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F47%2F79%2Fed2ffede97750805f67a54b1b1ae%2Foriginal-ce53705bb3761faddfce9a2103663aad.jpg');
+            background: linear-gradient(var(--overlay-dark), rgba(0,0,0,0.85)),
+            url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/56/c8/25/caption.jpg?w=500&h=400&s=1');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -193,6 +193,7 @@
             transform: translateY(0);
         }
 
+        /* Images kept as requested */
         .acc-card { background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/584958242.jpg?k=1089d8d75ec651d5ce8a0219c29223b91fb9524dcca5f6c35163030791aa3474&o='); }
         .dest-card { background-image: url('https://www.destinationsrilanka.travel/wp-content/uploads/2025/03/best-image.jpg'); }
         .rest-card { background-image: url('https://i.pinimg.com/1200x/16/17/d4/1617d49504d3dc430c2b34ed70439c49.jpg'); }
@@ -268,39 +269,28 @@
 <div class="hero-section">
     <header>
         <div class="logo">CEYLON PATH</div>
-        <div class="nav-meta">Hambantota District &bull; Sri Lanka</div>
+        <div class="nav-meta">North Central Province &bull; Sri Lanka</div>
     </header>
 
     <div class="main-content">
         <div class="title-line"></div>
         <div class="text-area">
-            <h1>Tangalle</h1>
+            <h1>Polonnaruwa</h1>
             <p>
-                Tangalle Beach is the crown jewel of Sri Lanka's deep south, where turquoise waters meet endless stretches of soft, golden sand. Unlike the bustling surf hubs further west, Tangalle offers a serene and sophisticated escape. From the wild waves of Silent Beach (Goyambokka) to the protected turtle nesting grounds of Rekawa, this coastal paradise is a place of raw natural beauty, whispering palms, and the soothing rhythm of the Indian Ocean.
+                Polonnaruwa Administrative district is located within the North Central Province of Sri Lanka. While the ancient city of Polonnaruwa remains a UNESCO World Heritage site representing the glorious Polonnaruwa era, the administrative district's largest city is Kaduruwela. Both the ancient ruins and the modern Kaduruwela city belong to the Thamankaduwa Divisional Secretariat, serving as a hub for culture and commerce.
             </p>
         </div>
     </div>
 
     <div class="cards-wrapper">
-        <a href="/tangalle/accommodations" class="nav-link">
-            <div class="card acc-card">
-                <h2>Accommodations</h2>
-                <p>Stay in boutique beachfront villas and secluded eco-resorts.</p>
-            </div>
+        <a th:href="@{/Polonnaruwa/accommodations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card acc-card"><h2>Accommodations</h2><p>Stay near the ruins of the ancient kingdom.</p></div>
         </a>
-
-        <a href="/tangalle/nature" class="nav-link">
-            <div class="card dest-card">
-                <h2>Nature</h2>
-                <p>Visit Rekawa Turtle Watch and Kalametiya Bird Sanctuary.</p>
-            </div>
+        <a th:href="@{/Polonnaruwa/destinations(phaseId=${phaseId})}" class="nav-link">
+            <div class="card dest-card"><h2>Destinations</h2><p>Tour the Parakrama Samudra and Gal Vihara.</p></div>
         </a>
-
-        <a href="/tangalle/dining" class="nav-link">
-            <div class="card rest-card">
-                <h2>Dining</h2>
-                <p>Enjoy fresh seafood platters by the candlelit shore.</p>
-            </div>
+        <a th:href="@{/Polonnaruwa/restaurants(phaseId=${phaseId})}" class="nav-link">
+            <div class="card rest-card"><h2>Restaurants</h2><p>Lake-side dining with historic views.</p></div>
         </a>
     </div>
 </div>
@@ -309,23 +299,23 @@
     <div class="footer-grid">
         <div class="footer-about">
             <div class="logo" style="margin-bottom: 20px; font-size: 18px;">CEYLON PATH</div>
-            <p>Exploring the unseen corners of Sri Lanka. From the ancient rock temples to the most secluded golden shores.</p>
+            <p>Your guide to the cultural triangle and the hidden gems of the teardrop island. Exploring Sri Lanka's heritage one kingdom at a time.</p>
         </div>
         <div class="footer-links">
             <h4>Destinations</h4>
             <ul>
-                <li><a href="tangalle.html">Pristine Tangalle</a></li>
-                <li><a href="mulkirigala.html">Ancient Mulkirigala</a></li>
-                <li><a href="mirissa.html">Mirissa Bay</a></li>
-                <li><a href="yala.html">Wild Yala</a></li>
+                <li><a href="jaffna.html">Jaffna Peninsula</a></li>
+                <li><a href="anuradhapura.html">Ancient Anuradhapura</a></li>
+                <li><a href="polonnaruwa.html">Historic Polonnaruwa</a></li>
+                <li><a href="kandy.html">Sacred Kandy</a></li>
             </ul>
         </div>
         <div class="footer-links">
             <h4>Navigation</h4>
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="#">About Us</a></li>
-                <li><a href="#">Travel Tips</a></li>
+                <li><a href="#">Travel Planning</a></li>
+                <li><a href="#">Privacy Policy</a></li>
             </ul>
         </div>
     </div>

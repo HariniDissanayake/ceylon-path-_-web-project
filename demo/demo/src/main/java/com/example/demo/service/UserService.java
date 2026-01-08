@@ -13,7 +13,7 @@ public class UserService {
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
-    // Authentication
+
     public User register(User user){
         User existingUser;
         existingUser = userRepository.findByEmail(user.getEmail());
@@ -30,7 +30,7 @@ public class UserService {
         }
         return user;
     }
-//CRUD
+
     public List<User> getAllUser(){
         return userRepository.findAll();
     }

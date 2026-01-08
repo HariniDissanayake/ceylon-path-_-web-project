@@ -16,10 +16,10 @@ public class Accommodation {
     @Column(name = "accommodationName")
     private String accommodationName;
 
-    @Column(name = "accommodationDescription", length = 1000)
+    @Column(name = "accommodationDescription",columnDefinition = "TEXT")
     private String accommodationDescription;
 
-    @Column(name = "accommodationPhoto")
+    @Column(name = "accommodationPhoto",columnDefinition = "TEXT")
     private String accommodationPhoto;
 
     @Column(name = "accommodationlink")
