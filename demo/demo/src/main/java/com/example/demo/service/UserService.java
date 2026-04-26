@@ -30,7 +30,11 @@ public class UserService {
         }
         return user;
     }
+// Inside com.example.demo.service.UserService
 
+    public long getUserCount() {
+        return userRepository.count(); // Spring Data JPA provides this method automatically
+    }
     public List<User> getAllUser(){
         return userRepository.findAll();
     }

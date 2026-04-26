@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,21 +44,23 @@
 
         .dashboard-container {
             display: grid;
+            /* Map is now 0.8fr and Form is 1.2fr to prioritize form space */
             grid-template-columns: 0.8fr 1.2fr;
             gap: 50px;
             padding: 0 80px 60px;
             flex: 1;
-            align-items: center;
+            align-items: center; /* Center vertically for a cleaner look */
             max-width: 1400px;
             margin: 0 auto;
         }
 
+        /* COMPACT MAP STYLING */
         .map-box {
             display: flex;
             flex-direction: column;
             gap: 15px;
             width: 100%;
-            max-width: 420px;
+            max-width: 420px; /* Limits map width */
             margin: 0 auto;
         }
 
@@ -78,9 +80,10 @@
             color: var(--accent-teal); font-weight: 600; text-align: center;
         }
 
+        /* STICKERS - Scaled down for smaller map */
         .pin {
             position: absolute;
-            width: 32px;
+            width: 32px; /* Slightly smaller stickers */
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             z-index: 10;
@@ -88,6 +91,7 @@
         }
         .pin:hover { transform: translate(-50%, -60%) scale(1.25); filter: drop-shadow(0 0 12px white); }
 
+        /* FORM STYLING */
         .phase-card {
             background: var(--glass);
             backdrop-filter: blur(40px);
@@ -138,7 +142,7 @@
 
 <div class="page-wrapper">
     <nav>
-        <a th:href="@{/trip}" class="logo">CEYLON PATH</a>
+        <a href="#" class="logo">CEYLON PATH</a>
     </nav>
 
     <div class="dashboard-container">
@@ -147,21 +151,23 @@
             <div class="custom-map-container">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Sri_Lanka_relief_location_map.jpg/960px-Sri_Lanka_relief_location_map.jpg" class="base-map">
 
-                <div class="pin" style="top: 7%; left: 47%;" data-name="jaffna"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Jaffna-sticker%20(1).png?raw=true" width="32"></div>
-                <div class="pin" style="top: 25%; left: 44%;" data-name="Anuradhapura"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Anu-sticker.png?raw=true" width="32"></div>
-                <div class="pin" style="top: 32%; left: 58%;" data-name="Polonnaruwa"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Polo-sticker.png?raw=true" width="32"></div>
-                <div class="pin" style="top: 27%; left: 68%;" data-name="trincomalee"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Trinco-sticker.png?raw=true" width="32"></div>
-                <div class="pin" style="top: 42%; left: 74%;" data-name="batticaloa"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Batticaloa-sticker.png?raw=true" width="32"></div>
-                <div class="pin" style="top: 41%; left: 51%;" data-name="matale"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Matale-sticker.png?raw=true" width="32"></div>
-                <div class="pin" style="top: 48%; left: 50%;" data-name="kandy"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Kandy-sticker.png?raw=true" width="32"></div>
-                <div class="pin" style="top: 56%; left: 52%;" data-name="Nuwara_Eliya"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/NEliya-sticker.png?raw=true" width="32"></div>
-                <div class="pin" style="top: 51%; left: 43%;" data-name="kegalle"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Kegalle-sticker.png?raw=true" width="32"></div>
-                <div class="pin" style="top: 59%; left: 34%;" data-name="colombo"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/colombo-sticker.png?raw=true" width="32"></div>
-                <div class="pin" style="top: 61%; left: 63%;" data-name="monaragala"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Matale-sticker.png?raw=true" width="32"></div>
-                <div class="pin" style="top: 72%; left: 68%;" data-name="yala"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Yala-sticker.png?raw=true" width="32"></div>
-                <div class="pin" style="top: 83%; left: 38%;" data-name="galle"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Galle-sticker.png?raw=true" width="32"></div>
-                <div class="pin" style="top: 87%; left: 45%;" data-name="matara"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Matara-sticker.png?raw=true" width="32"></div>
-                <div class="pin" style="top: 59%; left: 58%;" data-name="ella"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Matale-sticker.png?raw=true" width="32"></div>
+                <div class="pin" style="top: 11%; left: 30%;" data-name="Jaffna"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Jaffna-sticker%20(1).png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 40%; left: 45%;" data-name="Anuradhapura"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Anu-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 47%; left: 55%;" data-name="Polonnaruwa"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Polo-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 40%; left: 65%;" data-name="Trincomalee"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Trinco-sticker.png?raw=true" width="150%"></div>
+                <div class="pin" style="top: 50%; left: 76%;" data-name="Batticaloa"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Batticaloa-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 51%; left: 47%;" data-name="Matale"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Matale-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 61%; left: 52%;" data-name="Kandy"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Kandy-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 68%; left: 50%;" data-name="Nuwara Eliya"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/NEliya-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 64%; left: 38%;" data-name="Kegalle"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Kegalle-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 68%; left: 25%;" data-name="Colombo"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/colombo-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 76%; left: 44%;" data-name="Ratnapura"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Ratnapura-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 69%; left: 68%;" data-name="Monaragala"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Matale-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 80%; left: 72%;" data-name="Mulkirigala"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Mul-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 80%; left: 62%;" data-name="Yala"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Yala-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 85%; left: 30%;" data-name="Galle"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Galle-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 89%; left: 44%;" data-name="Matara"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Matara-sticker.png?raw=true" width="100%"></div>
+                <div class="pin" style="top: 86%; left: 56%;" data-name="Tangalle"><img src="https://github.com/HariniDissanayake/web_project-/blob/main/templates/Tangalle-stiker.png?raw=true" width="120%"></div>
             </div>
         </div>
 
@@ -170,24 +176,24 @@
                 <h2>Journey Phase</h2>
                 <p>Pinpoint your next destination and set your timeline.</p>
 
-                <form id="phaseForm">
+                <form action="/api/phases/add" method="POST">
                     <div class="form-group">
                         <label for="area">Destination Area</label>
-                        <input type="text" id="area" name="area" placeholder="Select on map" required readonly>
+                        <input type="text" id="area" name="area" placeholder="Select on map" required>
                     </div>
 
                     <div class="date-row">
                         <div class="form-group">
                             <label for="startdate">Start Date</label>
-                            <input type="date" id="startdate" name="startDate" required>
+                            <input type="date" id="startdate" name="startdate" required>
                         </div>
                         <div class="form-group">
                             <label for="enddate">End Date</label>
-                            <input type="date" id="enddate" name="endDate" required>
+                            <input type="date" id="enddate" name="enddate" required>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn-add">Add Phase & Continue</button>
+                    <button type="submit" class="btn-add">Add Phase to Trip</button>
                 </form>
             </div>
         </div>
@@ -201,10 +207,23 @@
             </div>
             <div class="footer-section">
                 <h4>Navigate</h4>
-                <ul><li><a href="#">Explore</a></li></ul>
+                <ul>
+                    <li><a href="#">Explore</a></li>
+                    <li><a href="#">Coastal</a></li>
+                </ul>
             </div>
-            <div class="footer-section"><h4>Brand</h4><ul><li><a href="#">Our Story</a></li></ul></div>
-            <div class="footer-section"><h4>Support</h4><ul><li><a href="#">Contact</a></li></ul></div>
+            <div class="footer-section">
+                <h4>Brand</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
         </div>
         <div style="margin-top:40px; text-align:center; color:#444; font-size:10px; letter-spacing:2px;">
             &copy; 2025 CEYLON PATH TRAVELS.
@@ -215,54 +234,19 @@
 <script>
     const pins = document.querySelectorAll('.pin');
     const areaInput = document.getElementById('area');
-    const phaseForm = document.getElementById('phaseForm');
-
 
     pins.forEach(pin => {
         pin.addEventListener('click', function() {
             const cityName = this.getAttribute('data-name');
             areaInput.value = cityName;
 
-            // Visual feedback
             pins.forEach(p => p.style.filter = "brightness(0.6)");
             this.style.filter = "brightness(1.3) drop-shadow(0 0 10px white)";
+
+            // Visual feedback on input
+            areaInput.style.border = "2px solid var(--accent-teal)";
+            setTimeout(() => { areaInput.style.border = "none"; }, 500);
         });
-    });
-
-
-    phaseForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-
-        const cityName = areaInput.value;
-
-
-        const phaseData = {
-            area: cityName,
-            startDate: document.getElementById('startdate').value,
-            endDate: document.getElementById('enddate').value
-        };
-
-
-        fetch('/api/phases/add', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(phaseData)
-        })
-            .then(async response => {
-                if (!response.ok) {
-                    const text = await response.text();
-                    throw new Error(text || "Session expired or database error.");
-                }
-                return response.json();
-            })
-            .then(savedPhase => {
-
-                window.location.href = "/cities/" + cityName + "?phaseId=" + savedPhase.phaseId;
-            })
-            .catch(error => {
-                console.error("Error:", error);
-                alert("Could not add phase: " + error.message);
-            });
     });
 </script>
 

@@ -6,7 +6,9 @@ import jakarta.persistence.*;
 @Table(name = "restaurant")
 public class Restaurant {
 
+
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "restaurant_id")
     private Long restaurantId;
 
@@ -24,7 +26,20 @@ public class Restaurant {
 
     @Column(name = "restaurant_cost")
     private String restaurantCost;
+// Inside com.example.demo.model.Restaurant
 
+    @ManyToOne // Assuming a restaurant belongs to a phase
+    @JoinColumn(name = "phase_id") // Creates the foreign key column
+    private Phase phase;
+
+    // Add these to your class
+    public Phase getPhase() {
+        return phase;
+    }
+
+    public void setPhase(Phase phase) {
+        this.phase = phase;
+    }
 
     public Restaurant() {
     }

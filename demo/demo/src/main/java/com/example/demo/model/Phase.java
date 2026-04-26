@@ -75,4 +75,6 @@ public class Phase {
     public void setEnddate(LocalDate enddate) { this.enddate = enddate; }
     public Trip getTrip() { return trip; }
     public void setTrip(Trip trip) { this.trip = trip; }
-}
+
+    }
+

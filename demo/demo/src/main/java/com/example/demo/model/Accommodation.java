@@ -10,16 +10,16 @@ public class Accommodation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "accommodationId") // Matches your DB column with data
+    @Column(name = "accommodationId")
     private Long accommodationId;
 
     @Column(name = "accommodationName")
     private String accommodationName;
 
-    @Column(name = "accommodationDescription",columnDefinition = "TEXT")
+    @Column(name = "accommodationDescription", columnDefinition = "TEXT")
     private String accommodationDescription;
 
-    @Column(name = "accommodationPhoto",columnDefinition = "TEXT")
+    @Column(name = "accommodationPhoto", columnDefinition = "TEXT")
     private String accommodationPhoto;
 
     @Column(name = "accommodationlink")
@@ -31,17 +31,26 @@ public class Accommodation {
     @OneToMany(mappedBy = "accommodation", cascade = CascadeType.ALL)
     private List<AccommodationSelect> accommodationSelects = new ArrayList<>();
 
+    @ManyToOne
+    @JoinColumn(name = "place_id")
+    private Place place;
+
+    @ManyToOne
+    @JoinColumn(name = "phase_id")
+    private Phase phase;
+
     // --- Constructors ---
     public Accommodation() {}
 
     public Accommodation(Long accommodationId, String accommodationName, String accommodationDescription,
-                         String accommodationPhoto, String accommodationlink, String accommodationCost) {
+                         String accommodationPhoto, String accommodationlink, String accommodationCost, Place place) {
         this.accommodationId = accommodationId;
         this.accommodationName = accommodationName;
         this.accommodationDescription = accommodationDescription;
         this.accommodationPhoto = accommodationPhoto;
         this.accommodationlink = accommodationlink;
         this.accommodationCost = accommodationCost;
+        this.place = place;
     }
 
     // --- Getters and Setters ---
@@ -62,6 +71,12 @@ public class Accommodation {
 
     public String getAccommodationCost() { return accommodationCost; }
     public void setAccommodationCost(String accommodationCost) { this.accommodationCost = accommodationCost; }
+
+    public Place getPlace() { return place; }
+    public void setPlace(Place place) { this.place = place; }
+
+    public Phase getPhase() { return phase; }
+    public void setPhase(Phase phase) { this.phase = phase; }
 
     public List<AccommodationSelect> getAccommodationSelects() { return accommodationSelects; }
     public void setAccommodationSelects(List<AccommodationSelect> accommodationSelects) { this.accommodationSelects = accommodationSelects; }

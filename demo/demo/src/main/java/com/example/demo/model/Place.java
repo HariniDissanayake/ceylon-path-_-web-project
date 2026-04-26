@@ -31,10 +31,14 @@ public class Place {
     @OneToMany(mappedBy = "place", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PlaceSelect> placeSelects = new ArrayList<>();
 
+    // Added Phase Relationship
+    @ManyToOne
+    @JoinColumn(name = "phase_id")
+    private Phase phase;
 
     public Place() {}
 
-
+    // --- Getters and Setters ---
     public Long getPlaceId() { return placeId; }
     public void setPlaceId(Long placeId) { this.placeId = placeId; }
 
@@ -56,7 +60,11 @@ public class Place {
     public List<PlaceSelect> getPlaceSelects() { return placeSelects; }
     public void setPlaceSelects(List<PlaceSelect> placeSelects) { this.placeSelects = placeSelects; }
 
+    // New Getters/Setters for Phase
+    public Phase getPhase() { return phase; }
+    public void setPhase(Phase phase) { this.phase = phase; }
 
+    // --- Helper Methods ---
     public void addPlaceSelect(PlaceSelect select) {
         placeSelects.add(select);
         select.setPlace(this);

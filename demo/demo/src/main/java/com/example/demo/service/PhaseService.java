@@ -26,7 +26,7 @@ public class PhaseService {
         return phaseRepo.save(phase);
     }
 
-    public List<Phase> getAllPhases(){
+    public  List<Phase> getAllPhases(){
         return phaseRepo.findAll();
     }
 
